@@ -1,0 +1,19 @@
+import { TouchableOpacity, type TouchableOpacityProps, Text } from "react-native";
+import { cn } from "../utils/cn";
+
+export function Button ({ className, children, ...props }: Button.Props) {
+  return (
+    <TouchableOpacity
+      className={cn(
+        'p-4 w-full items-center justify-center bg-violet-500 rounded-xl',
+        className
+      )}
+      {...props}>
+      <Text className='text-lg text-violet-100 font-bold'>{children}</Text>
+    </TouchableOpacity>
+  )
+}
+
+export namespace Button {
+  export interface Props extends TouchableOpacityProps {}
+}
