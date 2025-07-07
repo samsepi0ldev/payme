@@ -12,35 +12,37 @@ import { ListData } from '../../components/list-data'
 import { Card } from '../../components/card'
 import { useDatabase } from '../../infra/database/db'
 import { useRefreshOnFocus } from '../../hooks/use-refresh-on-focus'
+import { useDebts } from '../../features/debits/api/queries'
 
 const FlashListAnimated = Animated.createAnimatedComponent(ListData)
 
 export default function Home() {
   const route = useRouter()
   const { db } = useDatabase()
+  const { isPending, error, data, refetch, isFetching } = useDebts()
 
-  async function getAllDebits () {
-    const response = await db.query.debts.findMany({
-      with: {
-        customer: true,
-        payments: true
-      }
-    })
-    const debts = response.map((debt) => {
-      const totalPayment = debt.payments.reduce((acc, payment) => acc + payment.amount, 0)
-      return {
-        ...debt,
-        amount: debt.amount - totalPayment
-      }
-    })
-    const debitInProgress = debts.filter(debit => debit.amount > 0)
-    return debitInProgress
-  }
+  // async function getAllDebits () {
+  //   const response = await db.query.debts.findMany({
+  //     with: {
+  //       customer: true,
+  //       payments: true
+  //     }
+  //   })
+  //   const debts = response.map((debt) => {
+  //     const totalPayment = debt.payments.reduce((acc, payment) => acc + payment.amount, 0)
+  //     return {
+  //       ...debt,
+  //       amount: debt.amount - totalPayment
+  //     }
+  //   })
+  //   const debitInProgress = debts.filter(debit => debit.amount > 0)
+  //   return debitInProgress
+  // }
 
-  const { isPending, error, data, refetch, isFetching } = useQuery({
-    queryKey: ['debts'],
-    queryFn: getAllDebits
-  })
+  // const { isPending, error, data, refetch, isFetching } = useQuery({
+  //   queryKey: ['debts'],
+  //   queryFn: getAllDebits
+  // })
 
   useRefreshOnFocus(refetch)
 
@@ -83,7 +85,8 @@ export default function Home() {
         </View>
       </View>
 
-      <FlashListAnimated
+      {data?.length > 0 && (
+        <FlashListAnimated
         data={data}
         renderItem={({ item }) => (
           <TouchableOpacity onPress={() => route.push(`/sale/${item.id}`)}>
@@ -104,6 +107,7 @@ export default function Home() {
           />
         }
       />
+      )}
       <Animated.View style={animatedViewScroller} className='h-20 bg-zinc-900 absolute left-0 right-0 bottom-0 items-center justify-center'>
         <View className='flex-row gap-2 items-end'>
           <Text className='text-lg font-bold text-white'>Total:</Text>

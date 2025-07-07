@@ -18,31 +18,13 @@ import { cn } from '../../utils/cn'
 import { ListData } from '../../components/list-data'
 import { useRefreshOnFocus } from '../../hooks/use-refresh-on-focus'
 import { FlashList } from '@shopify/flash-list'
+import { useDebtById } from '../../features/debits/api/queries'
 
 export default function Sale() {
   const router = useRouter()
   const local = useLocalSearchParams()
-  const { db } = useDatabase()
 
-  async function getDebitInfo () {
-    const debit = await db.query.debts.findFirst({
-      where: ((debts, { eq }) => eq(debts.id, Number(local.id))),
-      with: {
-        payments: true,
-        customer: true
-      }
-    })
-    const totalPayments = debit.payments.reduce((acc, payment) => acc + payment.amount, 0)
-    return {
-      ...debit,
-      payment: totalPayments
-    }
-  }
-
-  const { data, isPending, error, refetch, isFetching } = useQuery({
-    queryKey: ['debit', local.id],
-    queryFn: getDebitInfo
-  })
+  const { data, isPending, error, refetch, isFetching } = useDebtById({ id: Number(local.id) })
 
   useRefreshOnFocus(refetch)
 
