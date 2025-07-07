@@ -62,7 +62,7 @@ export async function updateDebit ({
   createdAt,
   description,
   id
-}: Omit<DebtType, | 'payments' | 'customer'>) {
+}: Omit<DebtType, 'customerId' | 'payments' | 'customer'>) {
   const response = await db.update(schema.debts).set({
       amount,
       createdAt,

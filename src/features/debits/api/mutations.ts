@@ -15,8 +15,11 @@ export function useUpdateDebt () {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: updateDebit,
-    onSuccess: () => 
+    onSuccess: (id, _) => {
+      console.log('=> mutation id: ', id)
       queryClient.invalidateQueries({ queryKey: ['debts'] })
+      queryClient.invalidateQueries({ queryKey: ['debt', id] })
+    }
   })
 }
 
