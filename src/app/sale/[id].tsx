@@ -19,12 +19,20 @@ import { ListData } from '../../components/list-data'
 import { useRefreshOnFocus } from '../../hooks/use-refresh-on-focus'
 import { FlashList } from '@shopify/flash-list'
 import { useDebtById } from '../../features/debits/api/queries'
+import { useDeleteDebt } from '../../features/debits/api/mutations'
 
 export default function Sale() {
   const router = useRouter()
   const local = useLocalSearchParams()
+  const deleteDebit = useDeleteDebt()
 
   const { data, isPending, error, refetch, isFetching } = useDebtById({ id: Number(local.id) })
+
+  function handleDeleteDebt () {
+    deleteDebit.mutate({ id: Number(local.id) }, {
+      onSuccess: () => router.replace('/')
+    })
+  }
 
   useRefreshOnFocus(refetch)
 
@@ -132,7 +140,7 @@ export default function Sale() {
               <DialogClose>
                 <Text className='text-lg text-violet-500'>Cancelar</Text>
               </DialogClose>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={handleDeleteDebt}>
                 <Text className='text-lg text-violet-500'>Excluir</Text>
               </TouchableOpacity>
             </View>
