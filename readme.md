@@ -1,0 +1,2 @@
+- [ ] Implementar funcao para fechar bottom sheet
+- [ ] Criar a parte view-model para os estados
