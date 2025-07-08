@@ -6,7 +6,7 @@
 
 ## 🚀 Objetivos do Projeto
 
-- [ ] Criar CRUD de clientes
+- [x] Criar CRUD de clientes
 - [x] Criar CRUD de vendas (débitos)
 - [ ] Criar CRUD de pagamentos
 - [ ] Implementar cálculo automático de dívidas (venda - pagamento)
@@ -30,6 +30,7 @@
 
 ### 💳 Debits (Vendas)
 
+- [x] Listagem de débitos
 - [x] Criar débito vinculado a cliente
 - [x] Editar e excluir débito
 - [ ] Listar débitos com status (pendente, liquidado)
@@ -44,10 +45,10 @@
 ---
 
 ## 📅 Filtros & UI
-
-- [ ] Filtro por período (data inicial/final)
-- [ ] Filtro por status (pendente, pago)
-- [ ] Filtro por entidade (cliente, débito, todos)
+- [x] Filtro por período (data inicial/final)
+- [x] Filtro por status (pendente, pago)
+- [x] Filtro por entidade (cliente, débito, todos)
+- [ ] Implementações das pesquisas
 
 ---
 
@@ -82,5 +83,11 @@
 
 - [x] Montar view `CustomerDetails` com gráfico de débito
 - [x] Organizar `services/` e `features/` para manter isolamento do `debits` pendent o view model
-- [ ] Organizar `services/` e `features/` para manter isolamento do `customer`
+- [x] Organizar `services/` e `features/` para manter isolamento do `customer`
+- [ ] Verificar porque componente Empty nao esta sendo exibido quando nao ah dados
+- [ ] Implementar os Gráficos
+
+## 📌 Lembrete
+- Nao esquecer os logs na aplicação
+- Organizar imports  
 
