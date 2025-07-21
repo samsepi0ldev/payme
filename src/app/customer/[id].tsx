@@ -101,17 +101,19 @@ export default function Customer() {
             </View>
             <Text className="text-white mx-auto">Movimentos</Text>
           </View>
-          <ListData
-            data={data.summary.transactions}
-            renderItem={({ item }) => (
-              <CardInfo
-                amount={item.amount}
-                date={new Date(item.date)}
-                description={''}
-                payment={item.type === 'payment'}
-              />
-            )}
-          />
+          <View className="h-2/3">
+            <ListData
+              data={data.summary.transactions}
+              renderItem={({ item }) => (
+                <CardInfo
+                  amount={item.amount}
+                  date={new Date(item.date)}
+                  description={''}
+                  payment={item.type === 'payment'}
+                />
+              )}
+            />
+          </View>
 
           <BottomSheetRoot>
             <BottomSheetTrigger className="absolute bottom-10 right-10 bg-violet-500 p-4 rounded-2xl">

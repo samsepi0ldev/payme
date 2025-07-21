@@ -8,8 +8,8 @@
 
 - [x] Criar CRUD de clientes
 - [x] Criar CRUD de vendas (débitos)
-- [ ] Criar CRUD de pagamentos
-- [ ] Implementar cálculo automático de dívidas (venda - pagamento)
+- [x] Criar CRUD de pagamentos
+- [x] Implementar cálculo automático de dívidas (venda - pagamento)
 - [x] Tela de resumo por cliente
 - [ ] Filtro por data, status (pendente/liquidado), tipo (cliente/venda)
 - [x] Animações com `react-native-reanimated`
@@ -38,13 +38,14 @@
 
 ### 💰 Payments
 
-- [ ] Registrar pagamento vinculado ao débito
-- [ ] Validar que pagamento não ultrapassa o débito
-- [ ] Histórico de pagamentos por cliente
+- [x] Registrar pagamento vinculado ao débito
+- [x] Validar que pagamento não ultrapassa o débito
+- [x] Histórico de pagamentos por cliente
 
 ---
 
 ## 📅 Filtros & UI
+
 - [x] Filtro por período (data inicial/final)
 - [x] Filtro por status (pendente, pago)
 - [x] Filtro por entidade (cliente, débito, todos)
@@ -86,8 +87,9 @@
 - [x] Organizar `services/` e `features/` para manter isolamento do `customer`
 - [ ] Verificar porque componente Empty nao esta sendo exibido quando nao ah dados
 - [ ] Implementar os Gráficos
+- [x] Separar os componentes de criação e de edição em formulários
 
 ## 📌 Lembrete
-- Nao esquecer os logs na aplicação
-- Organizar imports  
 
+- [ ] Nao esquecer os logs na aplicação
+- [x] Organizar imports

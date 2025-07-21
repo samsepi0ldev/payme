@@ -1,10 +1,21 @@
 import React, { useEffect, useState } from 'react'
-import { Dimensions, TouchableOpacity, TouchableWithoutFeedback, View, type ViewProps } from 'react-native'
-import Animated, { Extrapolation, interpolate, runOnJS, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated'
 import {
-  GestureDetector,
-  Gesture,
-} from 'react-native-gesture-handler'
+  Dimensions,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  View,
+  type ViewProps,
+} from 'react-native'
+import { Gesture, GestureDetector } from 'react-native-gesture-handler'
+import Animated, {
+  Extrapolation,
+  interpolate,
+  runOnJS,
+  type SharedValue,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated'
 
 import { cn } from '../utils/cn'
 
@@ -15,24 +26,29 @@ interface BottomSheetContextProps {
   onChangeOpen: (open: boolean) => void
 }
 
-const BottomSheetContext = React.createContext<BottomSheetContextProps | undefined>(undefined)
+const BottomSheetContext = React.createContext<
+  BottomSheetContextProps | undefined
+>(undefined)
 
-export function useBottomSheet () {
+export function useBottomSheet() {
   return React.useContext(BottomSheetContext)
 }
 
-export function BottomSheetRoot ({ children }: BottomSheetRoot.Props) {
+export function BottomSheetRoot({ children }: BottomSheetRoot.Props) {
   const [isVisible, setIsVisible] = useState(false)
 
-  function handleChangeOpen (open: boolean) {
+  function handleChangeOpen(open: boolean) {
     setIsVisible(open)
   }
 
-  const { onChangeOpen, open } = React.useMemo(() => ({
-    open: isVisible,
-    onChangeOpen: handleChangeOpen
-  }), [isVisible, handleChangeOpen])
-  
+  const { onChangeOpen, open } = React.useMemo(
+    () => ({
+      open: isVisible,
+      onChangeOpen: handleChangeOpen,
+    }),
+    // biome-ignore lint/correctness/useExhaustiveDependencies: <Needed as ReactNative>
+    [isVisible, handleChangeOpen]
+  )
 
   return (
     <BottomSheetContext.Provider value={{ onChangeOpen, open }}>
@@ -47,9 +63,9 @@ export namespace BottomSheetRoot {
   }
 }
 
-export function BottomSheetBackdrop ({
+export function BottomSheetBackdrop({
   progress,
-  snapHeight = SCREEN_HEIGHT * 0.4
+  snapHeight = SCREEN_HEIGHT * 0.4,
 }: BottomSheetBackdrop.Props) {
   const { open, onChangeOpen } = useBottomSheet()
 
@@ -62,10 +78,15 @@ export function BottomSheetBackdrop ({
     )
     return { opacity }
   })
-  return open && (
-    <TouchableWithoutFeedback onPress={() => onChangeOpen(false)}>
-      <Animated.View style={backdropAnimated} className='bg-black absolute inset-0' />
-    </TouchableWithoutFeedback>
+  return (
+    open && (
+      <TouchableWithoutFeedback onPress={() => onChangeOpen(false)}>
+        <Animated.View
+          style={backdropAnimated}
+          className="bg-black absolute inset-0"
+        />
+      </TouchableWithoutFeedback>
+    )
   )
 }
 
@@ -76,7 +97,7 @@ export namespace BottomSheetBackdrop {
   }
 }
 
-export function BottomSheetContent ({
+export function BottomSheetContent({
   snapHeight = SCREEN_HEIGHT * 0.4,
   className,
   children,
@@ -93,16 +114,19 @@ export function BottomSheetContent ({
       translateY.value = withTiming(SCREEN_HEIGHT, { duration: 300 })
       return
     }
-    translateY.value = withTiming(SCREEN_HEIGHT - snapHeightPoint, { duration: 300 })
-  }, [open])
+    translateY.value = withTiming(SCREEN_HEIGHT - snapHeightPoint, {
+      duration: 300,
+    })
+  }, [open, snapHeightPoint, translateY])
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: translateY.value }],
-    height: SCREEN_HEIGHT
+    height: SCREEN_HEIGHT,
   }))
 
-  const panGesture = Gesture
-    .Pan()
+  const panGesture = Gesture.Pan()
+    .activeOffsetY(10)
+    .failOffsetY(-10)
     .onUpdate(event => {
       if (event.translationY > 0) {
         translateY.value = SCREEN_HEIGHT - snapHeightPoint + event.translationY
@@ -113,10 +137,11 @@ export function BottomSheetContent ({
         translateY.value = withTiming(SCREEN_HEIGHT, { duration: 200 })
         runOnJS(onChangeOpen)(false)
       } else {
-        translateY.value = withTiming(SCREEN_HEIGHT - snapHeightPoint, { duration: 200 })
+        translateY.value = withTiming(SCREEN_HEIGHT - snapHeightPoint, {
+          duration: 200,
+        })
       }
     })
-    
 
   return (
     <>
@@ -130,7 +155,11 @@ export function BottomSheetContent ({
           )}
           {...props}
         >
-          <View onLayout={(e) => setSnapHeightPoint(e.nativeEvent.layout.height + FIXED_PADDING_Y)}>
+          <View
+            onLayout={e =>
+              setSnapHeightPoint(e.nativeEvent.layout.height + FIXED_PADDING_Y)
+            }
+          >
             {children}
           </View>
         </Animated.View>
@@ -146,14 +175,17 @@ export namespace BottomSheetContent {
   }
 }
 
-export function BottomSheetClose ({ className, ...props }: BottomSheetTrigger.Props) {
+export function BottomSheetClose({
+  className,
+  ...props
+}: BottomSheetTrigger.Props) {
   const { onChangeOpen } = useBottomSheet()
   return (
     <TouchableOpacity
       onPress={() => onChangeOpen(false)}
-      className={cn('z-10', className)} {...props}
-    >
-    </TouchableOpacity>
+      className={cn('z-10', className)}
+      {...props}
+    ></TouchableOpacity>
   )
 }
 
@@ -163,12 +195,13 @@ export namespace BottomSheetClose {
   }
 }
 
-export function BottomSheetTrigger ({ className, ...props }: BottomSheetTrigger.Props) {
+export function BottomSheetTrigger({
+  className,
+  ...props
+}: BottomSheetTrigger.Props) {
   const { onChangeOpen } = useBottomSheet()
   return (
-    <TouchableWithoutFeedback
-      onPress={() => onChangeOpen(true)}
-    >
+    <TouchableWithoutFeedback onPress={() => onChangeOpen(true)}>
       <View className={cn(className)} {...props} />
     </TouchableWithoutFeedback>
   )

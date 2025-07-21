@@ -2,7 +2,6 @@ import { eq, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/expo-sqlite'
 import { openDatabaseSync } from 'expo-sqlite'
 import type { CustomerType } from '../features/customers/types'
-import type { DebtType } from '../features/debits/types'
 import * as schema from '../infra/database/schemas'
 
 const expo = openDatabaseSync('db.db')
