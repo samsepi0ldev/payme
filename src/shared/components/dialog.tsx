@@ -40,6 +40,7 @@ export const DialogRoot: React.FC<DialogRoot.Props> = function DialogRoot(
       open: stateOpen,
       onOpenChange: handleOpenState,
     }),
+    // biome-ignore lint/correctness/useExhaustiveDependencies: <Needed React Native>
     [stateOpen, handleOpenState]
   )
 

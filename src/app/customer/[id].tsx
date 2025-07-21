@@ -1,40 +1,38 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons'
-import { FlashList } from '@shopify/flash-list'
 import { format } from 'date-fns'
-import {
-  useGlobalSearchParams,
-  useLocalSearchParams,
-  useRouter,
-} from 'expo-router'
+import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
 import {
-  ScrollView,
+  ActivityIndicator,
   Text,
   TouchableNativeFeedback,
   TouchableOpacity,
   View,
 } from 'react-native'
 import colors from 'tailwindcss/colors'
+
+import { useGetCustomerById } from '../../features/customers/api/queries'
+import { FormUpdateCustomer } from '../../features/customers/components/form-update-customer'
 import {
-  BottomSheetClose,
   BottomSheetContent,
   BottomSheetRoot,
   BottomSheetTrigger,
-} from '../../components/bottom-sheet'
-import { Button } from '../../components/button'
-import { CardInfo } from '../../components/card-info'
+} from '../../shared/components/bottom-sheet'
+import { Button } from '../../shared/components/button'
+import { CardInfo } from '../../shared/components/card-info'
 import {
   DialogClose,
   DialogContent,
   DialogPortal,
   DialogRoot,
   DialogTrigger,
-} from '../../components/dialog'
-import { Input } from '../../components/input'
-import { ListData } from '../../components/list-data'
-import { Wrapper } from '../../components/wrapper'
-import { useGetCustomerById } from '../../features/customers/api/queries'
-import { cn } from '../../utils/cn'
+} from '../../shared/components/dialog'
+import { Input } from '../../shared/components/input'
+import { ListData } from '../../shared/components/list-data'
+import { Wrapper } from '../../shared/components/wrapper'
+import { useRefreshOnFocus } from '../../shared/hooks/use-refresh-on-focus'
+import { formatCurrency } from '../../shared/utils'
+import { cn } from '../../shared/utils/cn'
 
 export default function Customer() {
   const router = useRouter()
@@ -47,6 +45,8 @@ export default function Customer() {
   const [activeTransaction, setActiveTransaction] = useState<
     'payment' | 'debt'
   >('payment')
+
+  useRefreshOnFocus(refetch)
 
   if (isLoading) return
 
@@ -66,7 +66,12 @@ export default function Customer() {
                   color={colors.zinc[100]}
                 />
               </TouchableOpacity>
-              <Text className="text-2xl text-white">{data.name}</Text>
+              <View className="flex-row gap-2">
+                <Text className="text-2xl text-white">{data.name}</Text>
+                {isFetching && (
+                  <ActivityIndicator color={colors.white} size="small" />
+                )}
+              </View>
             </View>
             <View className="flex-row items-center">
               <BottomSheetTrigger className="size-12 items-center justify-center">
@@ -89,13 +94,13 @@ export default function Customer() {
               <View className="items-center justify-center">
                 <Text className="text-white">Restante</Text>
                 <Text className="text-2xl text-violet-500 font-bold">
-                  {data.summary.remaining}
+                  {formatCurrency(data.summary.remaining)}
                 </Text>
               </View>
               <View className="items-center justify-center">
                 <Text className="text-white">Divida</Text>
                 <Text className="text-2xl text-white font-bold">
-                  {data.summary.debts}
+                  {formatCurrency(data.summary.debts || 0)}
                 </Text>
               </View>
             </View>
@@ -197,14 +202,7 @@ export default function Customer() {
           </DialogPortal>
         </DialogRoot>
         <BottomSheetContent>
-          <View className="gap-4">
-            <Text className="text-2xl font-semibold text-white text-center">
-              Editar Cliente
-            </Text>
-            <Input placeholder="Nome" />
-
-            <Button>Atualizar</Button>
-          </View>
+          <FormUpdateCustomer id={data.id} />
         </BottomSheetContent>
       </BottomSheetRoot>
     </Wrapper>

@@ -1,12 +1,17 @@
-import { TouchableOpacity, View, Text, TextInput, ScrollView } from "react-native"
 import MaterialIcons from '@expo/vector-icons/MaterialIcons'
-import { useRouter } from "expo-router"
-import colors from "tailwindcss/colors"
-import { useState } from "react"
-
-import { Wrapper } from "../components/wrapper"
-import { cn } from "../utils/cn"
-import { Card } from "../components/card"
+import { useRouter } from 'expo-router'
+import { useState } from 'react'
+import {
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
+import colors from 'tailwindcss/colors'
+import { Card } from '../components/card'
+import { Wrapper } from '../components/wrapper'
+import { cn } from '../utils/cn'
 
 const FILTER_TO_SEARCH = {
   status: [
@@ -17,7 +22,7 @@ const FILTER_TO_SEARCH = {
     { key: 'customer', text: 'Cliente' },
     { key: 'sales', text: 'Venda' },
     { key: 'date', text: 'Data' },
-  ]
+  ],
 } as const
 
 type FilterKey = keyof typeof FILTER_TO_SEARCH
@@ -33,11 +38,12 @@ export default function Search() {
 
   return (
     <Wrapper>
-      <View className='h-14 flex-row items-center px-4'>
+      <View className="h-14 flex-row items-center px-4">
         <TouchableOpacity
           onPress={route.back}
-          className='size-12 items-center justify-center'>
-          <MaterialIcons name='arrow-back' size={24} color={colors.zinc[100]} />
+          className="size-12 items-center justify-center"
+        >
+          <MaterialIcons name="arrow-back" size={24} color={colors.zinc[100]} />
         </TouchableOpacity>
         <View className="border-b border-b-zinc-500 flex-1 flex-row items-center justify-between">
           <TextInput
@@ -60,15 +66,17 @@ export default function Search() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerClassName="h-full px-4 gap-2 py-6">
+          contentContainerClassName="h-full px-4 gap-2 py-6"
+        >
           {FILTER_TO_SEARCH.status.map(s => (
             <TouchableOpacity
               key={s.key}
               onPress={() => setStatus(s.key)}
               className={cn(
-                "px-4 rounded-lg border border-zinc-500 items-center justify-center h-9",
+                'px-4 rounded-lg border border-zinc-500 items-center justify-center h-9',
                 status === s.key && 'border-violet-700 bg-violet-500/30'
-              )}>
+              )}
+            >
               <Text className="text-zinc-200 font-medium">{s.text}</Text>
             </TouchableOpacity>
           ))}
@@ -77,18 +85,19 @@ export default function Search() {
               key={t.key}
               onPress={() => setType(t.key)}
               className={cn(
-                "px-4 rounded-lg border border-zinc-500 items-center justify-center h-9",
+                'px-4 rounded-lg border border-zinc-500 items-center justify-center h-9',
                 type === t.key && 'border-violet-700 bg-violet-500/30'
-              )}>
+              )}
+            >
               <Text className="text-zinc-200 font-medium">{t.text}</Text>
             </TouchableOpacity>
           ))}
         </ScrollView>
 
-        <ScrollView contentContainerClassName='p-4 gap-3 pb-20'>
+        <ScrollView contentContainerClassName="p-4 gap-3 pb-20">
           {Array.from({ length: 10 }, (_, i) => (
             <TouchableOpacity onPress={() => route.push('/sale/1')} key={i}>
-              <Card />
+              <Card data={{ name: '1', createdAt: new Date() }} />
             </TouchableOpacity>
           ))}
         </ScrollView>

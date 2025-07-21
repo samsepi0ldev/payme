@@ -15,6 +15,7 @@
 - [x] Animações com `react-native-reanimated`
 - [x] BottomSheet customizado
 - [ ] Adicionar testes
+- [ ] Implementar toast de criado, deletado e editado os dados
 
 ---
 
