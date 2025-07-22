@@ -47,7 +47,7 @@ export default function Customer() {
     'payment' | 'debt'
   >('payment')
 
-  useRefreshOnFocus(refetch)
+  // useRefreshOnFocus(refetch)
 
   function handleDeleteCustomer() {
     deleteCustomer.mutate(
@@ -56,7 +56,13 @@ export default function Customer() {
     )
   }
 
-  if (isLoading) return
+  if (isLoading) {
+    return (
+      <View className="bg-zinc-900 absolute inset-0 items-center justify-center">
+        <ActivityIndicator color={colors.violet[500]} size="large" />
+      </View>
+    )
+  }
 
   return (
     <Wrapper>
@@ -215,7 +221,7 @@ export default function Customer() {
           </DialogPortal>
         </DialogRoot>
         <BottomSheetContent>
-          <FormUpdateCustomer id={data.id} />
+          <FormUpdateCustomer customer={data} />
         </BottomSheetContent>
       </BottomSheetRoot>
     </Wrapper>

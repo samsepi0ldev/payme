@@ -1,9 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'expo-router'
 import { Controller, useForm } from 'react-hook-form'
-import { Text, View } from 'react-native'
+import { KeyboardAvoidingView, Text, View } from 'react-native'
+import Toast from 'react-native-toast-message'
 import z from 'zod'
-
 import { Button } from '../../../shared/components/button'
 import { Input } from '../../../shared/components/input'
 import { useUpdateCustomer } from '../api/mutations'
@@ -15,10 +15,13 @@ const customerSchema = z.object({
 type CreateCustomerType = z.infer<typeof customerSchema>
 
 interface FormUpdateCustomerProps {
-  id: number
+  customer: {
+    id: number
+    name: string
+  }
 }
 
-export function FormUpdateCustomer({ id }: FormUpdateCustomerProps) {
+export function FormUpdateCustomer({ customer }: FormUpdateCustomerProps) {
   const router = useRouter()
   const updateCustomer = useUpdateCustomer()
   const {
@@ -27,16 +30,32 @@ export function FormUpdateCustomer({ id }: FormUpdateCustomerProps) {
     handleSubmit,
   } = useForm<CreateCustomerType>({
     resolver: zodResolver(customerSchema),
+    defaultValues: {
+      name: customer.name,
+    },
   })
 
   function handleCreateCustomer(data: CreateCustomerType) {
     updateCustomer.mutate(
       {
-        id,
+        id: customer.id,
         name: data.name,
       },
       {
-        onSuccess: () => router.replace('/customers'),
+        onSuccess: (_, data) => {
+          Toast.show({
+            type: 'success',
+            text1: 'Cliente atualizado',
+            text2: `Debug: ${JSON.stringify(data)}`,
+          })
+        },
+        onError: (error, _) => {
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: error.message,
+          })
+        },
       }
     )
   }

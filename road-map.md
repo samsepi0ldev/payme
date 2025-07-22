@@ -14,7 +14,6 @@
 - [ ] Filtro por data, status (pendente/liquidado), tipo (cliente/venda)
 - [x] Animações com `react-native-reanimated`
 - [x] BottomSheet customizado
-- [ ] Adicionar testes
 - [ ] Implementar toast de criado, deletado e editado os dados
 
 ---
@@ -34,8 +33,8 @@
 - [x] Listagem de débitos
 - [x] Criar débito vinculado a cliente
 - [x] Editar e excluir débito
-- [ ] Listar débitos com status (pendente, liquidado)
-- [ ] Marcar como pago (auto atualização)
+- [x] Listar débitos com status (pendente, liquidado)
+- [x] Marcar como pago (auto atualização)
 
 ### 💰 Payments
 
@@ -51,6 +50,7 @@
 - [x] Filtro por status (pendente, pago)
 - [x] Filtro por entidade (cliente, débito, todos)
 - [ ] Implementações das pesquisas
+- [ ] Validações em todos formulários
 
 ---
 
@@ -66,8 +66,8 @@
 
 ## 🧪 Testes
 
-- [ ] Testar fluxo de criação/edição de cliente
-- [ ] Testar cálculo de débito total
+- [x] Testar fluxo de criação/edição de cliente
+- [x] Testar cálculo de débito total
 - [ ] Testar filtros aplicados corretamente
 
 ---
@@ -89,6 +89,8 @@
 - [ ] Verificar porque componente Empty nao esta sendo exibido quando nao ah dados
 - [ ] Implementar os Gráficos
 - [x] Separar os componentes de criação e de edição em formulários
+- [x] Concertar o porque do keyboard nao levantar a view junto quando exibido
+- [x] Concertar o layout shift no SafeAreaView
 
 ## 📌 Lembrete
 

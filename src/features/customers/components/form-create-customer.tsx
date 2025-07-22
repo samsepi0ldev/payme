@@ -2,7 +2,9 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'expo-router'
 import { Controller, useForm } from 'react-hook-form'
 import { Text, TouchableOpacity, View } from 'react-native'
+import Toast from 'react-native-toast-message'
 import z from 'zod'
+
 import { Input } from '../../../shared/components/input'
 import { useCreateCustomer } from '../api/mutations'
 
@@ -29,7 +31,20 @@ export function FormCreateCustomer() {
         name: data.name,
       },
       {
-        onSuccess: () => router.replace('/customers'),
+        onSuccess: () => {
+          Toast.show({
+            type: 'success',
+            text1: 'Success',
+            text2: 'Customer created with success!',
+          })
+        },
+        onError: error => {
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: error.message,
+          })
+        },
       }
     )
   }

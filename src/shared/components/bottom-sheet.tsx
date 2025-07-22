@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import {
   Dimensions,
+  Keyboard,
+  Platform,
   TouchableOpacity,
   TouchableWithoutFeedback,
   View,
@@ -106,18 +108,51 @@ export function BottomSheetContent({
   const { open, onChangeOpen } = useBottomSheet()
   const translateY = useSharedValue(SCREEN_HEIGHT)
   const [snapHeightPoint, setSnapHeightPoint] = useState(snapHeight)
+  const [keyboardHeight, setKeyboardHeight] = useState(0)
+  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false)
 
   const FIXED_PADDING_Y = 40 * 2
+
+  // Keyboard listeners
+  useEffect(() => {
+    const keyboardWillShow = Keyboard.addListener(
+      Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow',
+      event => {
+        setKeyboardHeight(event.endCoordinates.height)
+        setIsKeyboardVisible(true)
+      }
+    )
+
+    const keyboardWillHide = Keyboard.addListener(
+      Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide',
+      () => {
+        setKeyboardHeight(0)
+        setIsKeyboardVisible(false)
+      }
+    )
+
+    return () => {
+      keyboardWillShow.remove()
+      keyboardWillHide.remove()
+    }
+  }, [])
 
   useEffect(() => {
     if (!open) {
       translateY.value = withTiming(SCREEN_HEIGHT, { duration: 300 })
       return
     }
-    translateY.value = withTiming(SCREEN_HEIGHT - snapHeightPoint, {
-      duration: 300,
+
+    const keyboardOffset = isKeyboardVisible ? keyboardHeight : 0
+    const adjustedPosition = SCREEN_HEIGHT - snapHeightPoint - keyboardOffset
+
+    const minPosition = SCREEN_HEIGHT * 0.1
+    const finalPosition = Math.max(adjustedPosition, minPosition)
+
+    translateY.value = withTiming(finalPosition, {
+      duration: Platform.OS === 'ios' ? 250 : 200,
     })
-  }, [open, snapHeightPoint, translateY])
+  }, [open, snapHeightPoint, translateY, keyboardHeight, isKeyboardVisible])
 
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: translateY.value }],
@@ -127,17 +162,26 @@ export function BottomSheetContent({
   const panGesture = Gesture.Pan()
     .activeOffsetY(10)
     .failOffsetY(-10)
+    .enabled(!isKeyboardVisible)
     .onUpdate(event => {
       if (event.translationY > 0) {
-        translateY.value = SCREEN_HEIGHT - snapHeightPoint + event.translationY
+        const keyboardOffset = isKeyboardVisible ? keyboardHeight : 0
+        translateY.value =
+          SCREEN_HEIGHT - snapHeightPoint - keyboardOffset + event.translationY
       }
     })
     .onEnd(event => {
+      const keyboardOffset = isKeyboardVisible ? keyboardHeight : 0
       if (event.translationY > 100) {
         translateY.value = withTiming(SCREEN_HEIGHT, { duration: 200 })
         runOnJS(onChangeOpen)(false)
       } else {
-        translateY.value = withTiming(SCREEN_HEIGHT - snapHeightPoint, {
+        const adjustedPosition =
+          SCREEN_HEIGHT - snapHeightPoint - keyboardOffset
+        const minPosition = SCREEN_HEIGHT * 0.1
+        const finalPosition = Math.max(adjustedPosition, minPosition)
+
+        translateY.value = withTiming(finalPosition, {
           duration: 200,
         })
       }
