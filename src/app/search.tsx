@@ -9,9 +9,10 @@ import {
   View,
 } from 'react-native'
 import colors from 'tailwindcss/colors'
-import { Card } from '../components/card'
-import { Wrapper } from '../components/wrapper'
-import { cn } from '../utils/cn'
+
+import { Card } from '../shared/components/card'
+import { Wrapper } from '../shared/components/wrapper'
+import { cn } from '../shared/utils/cn'
 
 const FILTER_TO_SEARCH = {
   status: [

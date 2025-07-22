@@ -1,10 +1,22 @@
-import { Tabs, TabList, TabTrigger, TabSlot, type TabTriggerSlotProps } from 'expo-router/ui'
 import MaterialIcons from '@expo/vector-icons/MaterialIcons'
-import colors from 'tailwindcss/colors'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import {
+  TabList,
+  TabSlot,
+  Tabs,
+  TabTrigger,
+  type TabTriggerSlotProps,
+} from 'expo-router/ui'
+import type { ComponentProps, Ref } from 'react'
 import { Pressable, View } from 'react-native'
-import { useRef, type ComponentProps, type Ref } from 'react'
-import Animated, { Extrapolation, interpolate, useAnimatedStyle, useDerivedValue, withTiming } from 'react-native-reanimated'
+import Animated, {
+  Extrapolation,
+  interpolate,
+  useAnimatedStyle,
+  useDerivedValue,
+  withTiming,
+} from 'react-native-reanimated'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import colors from 'tailwindcss/colors'
 
 type Icon = ComponentProps<typeof MaterialIcons>['name']
 
@@ -13,9 +25,11 @@ export type TabButtonProps = TabTriggerSlotProps & {
   ref?: Ref<View>
 }
 
-function TabButton ({ icon, children, isFocused, ...props }: TabButtonProps) {
+function TabButton({ icon, children, isFocused, ...props }: TabButtonProps) {
   const activity = useDerivedValue(() =>
-    isFocused ? withTiming(1, { duration: 200 }) : withTiming(0, { duration: 200 })
+    isFocused
+      ? withTiming(1, { duration: 200 })
+      : withTiming(0, { duration: 200 })
   )
 
   const iconAnimatedStyle = useAnimatedStyle(() => {
@@ -35,7 +49,7 @@ function TabButton ({ icon, children, isFocused, ...props }: TabButtonProps) {
 
     return {
       transform: [{ scale }],
-      top: translateY
+      top: translateY,
     }
   })
 
@@ -47,33 +61,40 @@ function TabButton ({ icon, children, isFocused, ...props }: TabButtonProps) {
       Extrapolation.CLAMP
     )
     return {
-      opacity
+      opacity,
     }
   })
 
   const animateOverlay = useAnimatedStyle(() => {
-    const scale = interpolate(
-      activity.value,
-      [1, 0],
-      [1, 0]
-    )
+    const scale = interpolate(activity.value, [1, 0], [1, 0])
     return {
-      transform: [{ scaleX: scale }]
+      transform: [{ scaleX: scale }],
     }
   })
   return (
     <Pressable {...props}>
-      <View className='flex-col items-center justify-between gap-1 relative'>
-        <Animated.View style={animateOverlay} className='w-20 h-full absolute bg-violet-500/20 rounded-full' />
+      <View className="flex-col items-center justify-between gap-1 relative">
+        <Animated.View
+          style={animateOverlay}
+          className="w-20 h-full absolute bg-violet-500/20 rounded-full"
+        />
         <Animated.View style={iconAnimatedStyle}>
-          <MaterialIcons size={24} name={icon} color={isFocused ? colors.violet[600] : colors.violet[100]} />
+          <MaterialIcons
+            size={24}
+            name={icon}
+            color={isFocused ? colors.violet[600] : colors.violet[100]}
+          />
         </Animated.View>
-        <Animated.Text className='text-xs text-violet-100' style={textAnimatedStyle}>{children}</Animated.Text>
+        <Animated.Text
+          className="text-xs text-violet-100"
+          style={textAnimatedStyle}
+        >
+          {children}
+        </Animated.Text>
       </View>
     </Pressable>
   )
 }
-
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets()
@@ -82,20 +103,20 @@ export default function TabLayout() {
     <Tabs>
       <TabSlot />
       <TabList
-        className='bg-zinc-900 items-center px-8'
-        style={{ 
-          height: 56 + insets.bottom, 
-          paddingBottom: insets.bottom 
+        className="bg-zinc-900 items-center px-8"
+        style={{
+          height: 56 + insets.bottom,
+          paddingBottom: insets.bottom,
         }}
       >
         <TabTrigger name="index" href="/" asChild>
-          <TabButton icon='monetization-on'>Dividas</TabButton>
+          <TabButton icon="monetization-on">Dividas</TabButton>
         </TabTrigger>
         <TabTrigger name="customers" href="/customers" asChild>
-          <TabButton icon='group'>Clientes</TabButton>
+          <TabButton icon="group">Clientes</TabButton>
         </TabTrigger>
         <TabTrigger name="reports" href="/reports" asChild>
-          <TabButton icon='bar-chart'>Relatório</TabButton>
+          <TabButton icon="bar-chart">Relatório</TabButton>
         </TabTrigger>
       </TabList>
     </Tabs>

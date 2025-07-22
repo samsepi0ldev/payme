@@ -1,16 +1,15 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons'
 import { useQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
-import React from 'react'
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
 import colors from 'tailwindcss/colors'
 
-import { Card } from '../../components/card'
-import { EmptyData } from '../../components/empty-data'
-import { ListData } from '../../components/list-data'
-import { Wrapper } from '../../components/wrapper'
-import { useRefreshOnFocus } from '../../hooks/use-refresh-on-focus'
 import { useDatabase } from '../../infra/database/db'
+import { Card } from '../../shared/components/card'
+import { EmptyData } from '../../shared/components/empty-data'
+import { ListData } from '../../shared/components/list-data'
+import { Wrapper } from '../../shared/components/wrapper'
+import { useRefreshOnFocus } from '../../shared/hooks/use-refresh-on-focus'
 
 export default function Customers() {
   const { db } = useDatabase()

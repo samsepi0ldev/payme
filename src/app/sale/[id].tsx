@@ -5,27 +5,27 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
 import colors from 'tailwindcss/colors'
 
+import { useDeleteDebt } from '../../features/debits/api/mutations'
+import { useDebtById } from '../../features/debits/api/queries'
+import { FormUpdateDebt } from '../../features/debits/components/form-update-debt'
+import { FormCreatePayment } from '../../features/payments/components/form-create-payment'
 import {
   BottomSheetContent,
   BottomSheetRoot,
   BottomSheetTrigger,
-} from '../../components/bottom-sheet'
-import { CardInfo } from '../../components/card-info'
+} from '../../shared/components/bottom-sheet'
+import { CardInfo } from '../../shared/components/card-info'
 import {
   DialogClose,
   DialogContent,
   DialogPortal,
   DialogRoot,
   DialogTrigger,
-} from '../../components/dialog'
-import { Wrapper } from '../../components/wrapper'
-import { useDeleteDebt } from '../../features/debits/api/mutations'
-import { useDebtById } from '../../features/debits/api/queries'
-import { FormUpdateDebt } from '../../features/debits/components/form-update-debt'
-import { FormCreatePayment } from '../../features/payments/components/form-create-payment'
-import { useRefreshOnFocus } from '../../hooks/use-refresh-on-focus'
-import { formatCurrency } from '../../utils'
-import { cn } from '../../utils/cn'
+} from '../../shared/components/dialog'
+import { Wrapper } from '../../shared/components/wrapper'
+import { useRefreshOnFocus } from '../../shared/hooks/use-refresh-on-focus'
+import { formatCurrency } from '../../shared/utils'
+import { cn } from '../../shared/utils/cn'
 
 export default function Sale() {
   const router = useRouter()
