@@ -3,8 +3,8 @@ import { format } from 'date-fns'
 import { useState } from 'react'
 import { Pressable, Text, View } from 'react-native'
 
-import { Button } from '../../../components/button'
-import { Input } from '../../../components/input'
+import { Button } from '../../../shared/components/button'
+import { Input } from '../../../shared/components/input'
 import { useCurrencyInput } from '../../../shared/hooks/use-currency-input'
 import { useUpdateDebt } from '../api/mutations'
 

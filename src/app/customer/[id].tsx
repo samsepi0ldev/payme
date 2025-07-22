@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native'
 import colors from 'tailwindcss/colors'
-
+import { useDeleteCustomer } from '../../features/customers/api/mutations'
 import { useGetCustomerById } from '../../features/customers/api/queries'
 import { FormUpdateCustomer } from '../../features/customers/components/form-update-customer'
 import {
@@ -37,6 +37,7 @@ import { cn } from '../../shared/utils/cn'
 export default function Customer() {
   const router = useRouter()
   const local = useLocalSearchParams()
+  const deleteCustomer = useDeleteCustomer()
 
   const { data, isLoading, isFetching, refetch, error } = useGetCustomerById({
     id: Number(local.id),
@@ -47,6 +48,13 @@ export default function Customer() {
   >('payment')
 
   useRefreshOnFocus(refetch)
+
+  function handleDeleteCustomer() {
+    deleteCustomer.mutate(
+      { id: data.id },
+      { onSuccess: () => router.replace('/customers') }
+    )
+  }
 
   if (isLoading) return
 
@@ -99,7 +107,12 @@ export default function Customer() {
               </View>
               <View className="items-center justify-center">
                 <Text className="text-white">Divida</Text>
-                <Text className="text-2xl text-white font-bold">
+                <Text
+                  className={cn(
+                    'text-2xl text-white font-bold',
+                    data.summary.remaining === 0 && 'line-through'
+                  )}
+                >
                   {formatCurrency(data.summary.debts || 0)}
                 </Text>
               </View>
@@ -194,7 +207,7 @@ export default function Customer() {
                 <DialogClose>
                   <Text className="text-lg text-violet-500">Cancelar</Text>
                 </DialogClose>
-                <TouchableOpacity>
+                <TouchableOpacity onPress={handleDeleteCustomer}>
                   <Text className="text-lg text-violet-500">Excluir</Text>
                 </TouchableOpacity>
               </View>

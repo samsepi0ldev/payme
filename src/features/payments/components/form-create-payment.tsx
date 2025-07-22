@@ -1,13 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
-import { Text, View } from 'react-native'
+import { Alert, Text, View } from 'react-native'
 import { z } from 'zod'
 
-import { Button } from '../../../components/button'
-import { Input } from '../../../components/input'
+import { Button } from '../../../shared/components/button'
+import { Input } from '../../../shared/components/input'
 import { useCurrencyInput } from '../../../shared/hooks/use-currency-input'
 import { formatCurrency } from '../../../shared/utils'
-import { cn } from '../../../utils/cn'
 import { useCreatePayment } from '../api/mutations'
 
 interface FormCreatePaymentProps {
@@ -45,6 +44,9 @@ export function FormCreatePayment({ amount, id }: FormCreatePaymentProps) {
   })
 
   function onSubmit() {
+    if (amount < currency.value) {
+      return Alert.alert('Valor excedente a divida')
+    }
     createPayment.mutate({
       amount: currency.value,
       debtId: id,

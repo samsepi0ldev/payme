@@ -100,25 +100,27 @@ export default function TabLayout() {
   const insets = useSafeAreaInsets()
 
   return (
-    <Tabs>
-      <TabSlot />
-      <TabList
-        className="bg-zinc-900 items-center px-8"
-        style={{
-          height: 56 + insets.bottom,
-          paddingBottom: insets.bottom,
-        }}
-      >
-        <TabTrigger name="index" href="/" asChild>
-          <TabButton icon="monetization-on">Dividas</TabButton>
-        </TabTrigger>
-        <TabTrigger name="customers" href="/customers" asChild>
-          <TabButton icon="group">Clientes</TabButton>
-        </TabTrigger>
-        <TabTrigger name="reports" href="/reports" asChild>
-          <TabButton icon="bar-chart">Relatório</TabButton>
-        </TabTrigger>
-      </TabList>
-    </Tabs>
+    <View className="flex-1 bg-zinc-900">
+      <Tabs>
+        <TabSlot />
+        <TabList
+          className="bg-zinc-900 items-center px-8"
+          style={{
+            height: 56 + insets.bottom,
+            paddingBottom: insets.bottom,
+          }}
+        >
+          <TabTrigger name="index" href="/" asChild>
+            <TabButton icon="monetization-on">Dividas</TabButton>
+          </TabTrigger>
+          <TabTrigger name="customers" href="/customers" asChild>
+            <TabButton icon="group">Clientes</TabButton>
+          </TabTrigger>
+          <TabTrigger name="reports" href="/reports" asChild>
+            <TabButton icon="bar-chart">Relatório</TabButton>
+          </TabTrigger>
+        </TabList>
+      </Tabs>
+    </View>
   )
 }

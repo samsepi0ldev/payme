@@ -3,7 +3,7 @@ import DateTimePicker from '@react-native-community/datetimepicker'
 import { FlashList } from '@shopify/flash-list'
 import { format } from 'date-fns'
 import { useRouter } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Pressable, Text, TouchableOpacity, View } from 'react-native'
 import colors from 'tailwindcss/colors'
 
@@ -11,8 +11,8 @@ import {
   BottomSheetContent,
   BottomSheetRoot,
   BottomSheetTrigger,
-} from '../../../components/bottom-sheet'
-import { Input } from '../../../components/input'
+} from '../../../shared/components/bottom-sheet'
+import { Input } from '../../../shared/components/input'
 import { useCurrencyInput } from '../../../shared/hooks/use-currency-input'
 import { useGetCustomer } from '../../customers/api/queries'
 import { useCreateDebt } from '../api/mutations'

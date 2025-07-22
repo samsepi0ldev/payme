@@ -1,7 +1,7 @@
 import { drizzle } from 'drizzle-orm/expo-sqlite'
 import { openDatabaseSync } from 'expo-sqlite'
 
-import type { PaymentsType } from '../features/debits/types'
+import type { PaymentsType } from '../features/debts/types'
 import * as schema from '../infra/database/schemas'
 
 const expo = openDatabaseSync('db.db')

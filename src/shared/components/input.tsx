@@ -3,9 +3,11 @@ import { TextInput } from 'react-native'
 
 import { cn } from '../utils/cn'
 
-interface InputProps extends ComponentProps<typeof TextInput> {}
+interface InputProps extends ComponentProps<typeof TextInput> {
+  error?: boolean
+}
 
-export function Input(props: InputProps) {
+export function Input({ error = false, ...props }: InputProps) {
   const [onFocus, setOnFocus] = useState(false)
 
   return (
@@ -13,7 +15,11 @@ export function Input(props: InputProps) {
       {...props}
       className={cn(
         'w-full border rounded-2xl p-4 border-zinc-600 text-zinc-100 text-lg',
-        onFocus && 'border-violet-500'
+        onFocus && !error
+          ? 'border-violet-500'
+          : error
+            ? 'border-red-400'
+            : undefined
       )}
       placeholderTextColor="#ccc"
       onFocus={() => setOnFocus(true)}

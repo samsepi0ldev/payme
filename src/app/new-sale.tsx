@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router'
 import { Text, TouchableOpacity, View } from 'react-native'
 import colors from 'tailwindcss/colors'
 
-import { FormCreateDebt } from '../features/debits/components/form-create-debt'
+import { FormCreateDebt } from '../features/debts/components/form-create-debt'
 import { Wrapper } from '../shared/components/wrapper'
 
 export default function NewSale() {

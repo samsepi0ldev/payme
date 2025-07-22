@@ -44,6 +44,7 @@ export function FormCreateCustomer() {
             placeholder="Nome do cliente"
             onChangeText={onChange}
             value={value}
+            error={!!errors.name}
           />
         )}
       />

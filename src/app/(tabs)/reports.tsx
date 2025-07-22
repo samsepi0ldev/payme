@@ -1,10 +1,13 @@
 import * as d3 from 'd3'
 import { useState } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
 import { G, Line, Path, Rect, Svg } from 'react-native-svg'
 import colors from 'tailwindcss/colors'
-
+import { useGetDebtsPending } from '../../features/debts/api/queries'
+import { useGetReports } from '../../features/payments/api/queries'
 import { Wrapper } from '../../shared/components/wrapper'
+import { useRefreshOnFocus } from '../../shared/hooks/use-refresh-on-focus'
+import { formatCurrency } from '../../shared/utils'
 
 type DataItem = {
   label: string
@@ -12,16 +15,23 @@ type DataItem = {
   color: string
 }
 
-const data: DataItem[] = [
-  { label: 'Total Pago', value: 300, color: colors.emerald[500] },
-  { label: 'Total Pendente', value: 1000, color: colors.yellow[500] },
-]
-
 const GRAPH_ASPECT_RATIO = 9 / 16
 
-export default function Home() {
+export default function Reports() {
+  const { data: pendingStatus } = useGetDebtsPending()
+  const { data, isLoading, refetch } = useGetReports()
   const [width, setWidth] = useState(0)
   const height = width * GRAPH_ASPECT_RATIO
+
+  useRefreshOnFocus(refetch)
+
+  if (isLoading) {
+    return (
+      <View className="flex-1 items-center justify-center">
+        <ActivityIndicator color={colors.violet[500]} size="large" />
+      </View>
+    )
+  }
 
   const radius = height / 2
 
@@ -31,17 +41,18 @@ export default function Home() {
     .innerRadius(40)
     .outerRadius(radius)
 
-  const arcs = pieGenerator(data)
+  const arcs = pieGenerator(data.reports)
 
   const x = d3
     .scaleBand()
-    .domain(data.map(d => d.label))
+    .domain(data.dividerStrip.map(d => d.toString()))
     .range([30, width - 30])
     .padding(0.2)
 
   const y = d3
     .scaleLinear()
-    .domain([0, d3.max(data, d => d.value)!])
+    // biome-ignore lint/style/noNonNullAssertion: <Needed for d3 lib>
+    .domain([0, d3.max(data.dividerStrip, d => d)!])
     .nice()
     .range([height - 30, 30])
 
@@ -56,7 +67,9 @@ export default function Home() {
             Resumo Geral
           </Text>
           <Text className="mt-6 text-white">Divida Total</Text>
-          <Text className="text-xl mt-1 font-medium text-white">R$ 00,00</Text>
+          <Text className="text-xl mt-1 font-medium text-white">
+            {formatCurrency(data.totalDebts)}
+          </Text>
 
           <View
             className="items-center justify-center pb-10"
@@ -77,17 +90,27 @@ export default function Home() {
 
           <View className="flex-row items-center gap-4">
             <View className="flex-row gap-2">
-              <View className="size-3 rounded-full bg-emerald-500 mt-1.5" />
+              <View
+                className="size-3 rounded-full mt-1.5"
+                style={{ backgroundColor: data.reports[0].color }}
+              />
               <View>
                 <Text className="text-white">Total pago</Text>
-                <Text className="text-xl font-medium text-white">R$0,00</Text>
+                <Text className="text-xl font-medium text-white">
+                  {formatCurrency(data.reports[0].value)}
+                </Text>
               </View>
             </View>
             <View className="flex-row gap-2">
-              <View className="size-3 rounded-full bg-yellow-500 mt-1.5" />
+              <View
+                className="size-3 rounded-full mt-1.5"
+                style={{ backgroundColor: data.reports[1].color }}
+              />
               <View>
                 <Text className="text-white">Total pendente</Text>
-                <Text className="text-xl font-medium text-white">R$0,00</Text>
+                <Text className="text-xl font-medium text-white">
+                  {formatCurrency(data.reports[1].value)}
+                </Text>
               </View>
             </View>
           </View>
@@ -98,7 +121,9 @@ export default function Home() {
             Faixa de Dividas
           </Text>
           <Text className="mt-6 text-white">Dividas Pendentes</Text>
-          <Text className="text-xl mt-1 font-medium text-white">0</Text>
+          <Text className="text-xl mt-1 font-medium text-white">
+            {pendingStatus.stats?.totalDebts ?? 0}
+          </Text>
 
           <View>
             <Svg width={width} height={height}>
@@ -118,13 +143,13 @@ export default function Home() {
                 stroke="white"
                 strokeWidth="1"
               />
-              {data.map((d, i) => (
+              {data.dividerStrip.map((d, i) => (
                 <Rect
                   key={i}
-                  x={x(d.label)}
-                  y={y(d.value)}
+                  x={x(d.toString())}
+                  y={y(d)}
                   width={x.bandwidth()}
-                  height={height - 30 - y(d.value)}
+                  height={height - 30 - y(d)}
                   fill="#4caf50"
                 />
               ))}
@@ -136,14 +161,18 @@ export default function Home() {
               <View className="size-3 rounded-full bg-emerald-500 mt-1.5" />
               <View>
                 <Text className="text-white">Menor Divida</Text>
-                <Text className="text-xl font-medium text-white">R$0,00</Text>
+                <Text className="text-xl font-medium text-white">
+                  {formatCurrency(data.dividerStrip[0])}
+                </Text>
               </View>
             </View>
             <View className="flex-row gap-2">
               <View className="size-3 rounded-full bg-yellow-500 mt-1.5" />
               <View>
                 <Text className="text-white">Maior Divida</Text>
-                <Text className="text-xl font-medium text-white">R$0,00</Text>
+                <Text className="text-xl font-medium text-white">
+                  {formatCurrency(data.dividerStrip[1])}
+                </Text>
               </View>
             </View>
           </View>

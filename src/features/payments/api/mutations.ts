@@ -9,6 +9,8 @@ export function useCreatePayment() {
     onSuccess: (data, _) => {
       queryClient.invalidateQueries({ queryKey: ['debits'] })
       queryClient.invalidateQueries({ queryKey: ['debt', data.debtId] })
+      queryClient.invalidateQueries({ queryKey: ['reports'] })
+      queryClient.invalidateQueries({ queryKey: ['debts-pending'] })
       queryClient.invalidateQueries({ queryKey: ['customers'] })
     },
   })

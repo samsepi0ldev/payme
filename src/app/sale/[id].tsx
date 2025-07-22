@@ -5,9 +5,9 @@ import { useLocalSearchParams, useRouter } from 'expo-router'
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
 import colors from 'tailwindcss/colors'
 
-import { useDeleteDebt } from '../../features/debits/api/mutations'
-import { useDebtById } from '../../features/debits/api/queries'
-import { FormUpdateDebt } from '../../features/debits/components/form-update-debt'
+import { useDeleteDebt } from '../../features/debts/api/mutations'
+import { useDebtById } from '../../features/debts/api/queries'
+import { FormUpdateDebt } from '../../features/debts/components/form-update-debt'
 import { FormCreatePayment } from '../../features/payments/components/form-create-payment'
 import {
   BottomSheetContent,
@@ -73,7 +73,7 @@ export default function Sale() {
               </TouchableOpacity>
               <View className="flex-row items-center gap-2">
                 <Text className="text-2xl text-white">
-                  {data.customer.name}
+                  {data?.customer.name}
                 </Text>
                 {isFetching && (
                   <ActivityIndicator
@@ -142,7 +142,10 @@ export default function Sale() {
               <MaterialIcons name="add" size={24} color={colors.white} />
             </BottomSheetTrigger>
             <BottomSheetContent className="pt-8">
-              <FormCreatePayment amount={data.amount} id={data.id} />
+              <FormCreatePayment
+                amount={data.amount - data.payment}
+                id={data.id}
+              />
             </BottomSheetContent>
           </BottomSheetRoot>
           <DialogPortal>

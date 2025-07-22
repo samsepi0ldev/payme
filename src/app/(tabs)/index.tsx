@@ -9,18 +9,20 @@ import Animated, {
 } from 'react-native-reanimated'
 import colors from 'tailwindcss/colors'
 
-import { useDebts } from '../../features/debits/api/queries'
+import { useDebts, useGetDebtsPending } from '../../features/debts/api/queries'
 import { Card } from '../../shared/components/card'
 import { EmptyData } from '../../shared/components/empty-data'
 import { FloatActionButton } from '../../shared/components/float-action-button'
 import { ListData } from '../../shared/components/list-data'
 import { Wrapper } from '../../shared/components/wrapper'
 import { useRefreshOnFocus } from '../../shared/hooks/use-refresh-on-focus'
+import { formatCurrency } from '../../shared/utils'
 
 const FlashListAnimated = Animated.createAnimatedComponent(ListData)
 
 export default function Home() {
   const route = useRouter()
+  const { data: getDebtsPendingStats } = useGetDebtsPending()
   const { isPending, error, data, refetch, isFetching } = useDebts()
 
   useRefreshOnFocus(refetch)
@@ -102,7 +104,9 @@ export default function Home() {
       >
         <View className="flex-row gap-2 items-end">
           <Text className="text-lg font-bold text-white">Total:</Text>
-          <Text className="text-2xl font-bold text-violet-500">R$ 00,00</Text>
+          <Text className="text-2xl font-bold text-violet-500">
+            {formatCurrency(getDebtsPendingStats?.stats.totalAmount)}
+          </Text>
         </View>
         <FloatActionButton />
       </Animated.View>
