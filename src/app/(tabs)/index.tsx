@@ -100,7 +100,7 @@ export default function Home() {
       )}
       <Animated.View
         style={animatedViewScroller}
-        className="h-20 bg-zinc-900 absolute left-0 right-0 bottom-0 items-center justify-center"
+        className="h-20 bg-zinc-900 absolute left-0 right-0 bottom-0 items-center justify-center z-40"
       >
         <View className="flex-row gap-2 items-end">
           <Text className="text-lg font-bold text-white">Total:</Text>

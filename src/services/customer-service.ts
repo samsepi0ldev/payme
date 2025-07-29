@@ -111,8 +111,6 @@ export async function getCustomerById({ id }: { id: number }) {
     .from(schema.customers)
     .where(eq(schema.customers.id, id))
 
-  console.log(transactions)
-
   return {
     ...customer,
     summary: {

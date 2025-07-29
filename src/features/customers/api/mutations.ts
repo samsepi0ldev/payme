@@ -19,7 +19,6 @@ export function useUpdateCustomer() {
   return useMutation({
     mutationFn: updateCustomer,
     onSuccess: (id, _) => {
-      console.log('=> mutation id: ', id)
       queryClient.invalidateQueries({ queryKey: ['customers'] })
       queryClient.invalidateQueries({ queryKey: ['customer', id] })
     },

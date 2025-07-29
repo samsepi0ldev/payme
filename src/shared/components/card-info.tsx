@@ -29,7 +29,7 @@ export function CardInfo({
           {format(date, "dd 'de' MMMM 'de' yyyy")}
         </Text>
       </View>
-      <Text className={cn('text-red-500', payment && 'text-violet-500')}>
+      <Text className={cn('text-red-500', payment && 'text-green-500')}>
         {Intl.NumberFormat('pt-BR', {
           style: 'currency',
           currency: 'BRL',

@@ -1,7 +1,7 @@
 import { asc, desc, eq, sql } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/expo-sqlite'
 import { openDatabaseSync } from 'expo-sqlite'
-
+import colors from 'tailwindcss/colors'
 import * as schema from '../infra/database/schemas'
 import { randomColorHex } from '../shared/utils/random-color'
 
@@ -15,32 +15,6 @@ export async function getReports() {
   const allPayments = await db
     .select({ total: sql<number>`SUM(${schema.payments.amount})` })
     .from(schema.payments)
-
-  // const paymentsByDebt = db.$with('payment_by_debt').as(
-  //   db
-  //     .select({
-  //       debtId: schema.payments.debtId,
-  //       totalPaid: sql<number>`SUM(${schema.payments.amount})`,
-  //     })
-  //     .from(schema.payments)
-  //     .groupBy(schema.payments.debtId)
-  // )
-  // const result = await db
-  //   .with(paymentsByDebt)
-  //   .select({
-  //     totalPending: sql<number>`SUM(
-  //       CASE
-  //         WHEN ${paymentsByDebt.totalPaid} IS NULL THEN ${schema.debts.amount}
-  //         WHEN ${schema.debts.amount} - ${paymentsByDebt.totalPaid} > 0 THEN ${schema.debts.amount} - ${paymentsByDebt.totalPaid}
-  //         ELSE 0
-  //       END
-  //   )`,
-  //   })
-  //   .from(schema.debts)
-  //   .leftJoin(paymentsByDebt, eq(schema.debts.id, paymentsByDebt.debtId))
-
-  // const outstandingDebts = result[0]?.totalPending ?? 0
-  // console.log(result)
 
   const biggestDebt = await db
     .select()
@@ -59,12 +33,12 @@ export async function getReports() {
     {
       label: 'Total pago',
       value: allPayments[0].total,
-      color: randomColorHex(),
+      color: colors.green[500],
     },
     {
       label: 'Total pendente',
       value: totalPending,
-      color: randomColorHex(),
+      color: colors.yellow[500],
     },
   ]
 

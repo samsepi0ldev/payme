@@ -28,7 +28,6 @@ export function FormUpdateDebt({ data }: FormUpdateDebtProps) {
   )
 
   function handleUpdateDebt() {
-    console.log('=> page edit debit id: ', currency.value)
     updateDebt.mutate({
       amount: currency.value,
       createdAt: updateDebit.createdAt,
