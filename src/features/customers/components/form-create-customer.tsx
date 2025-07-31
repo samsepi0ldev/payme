@@ -1,11 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'expo-router'
 import { Controller, useForm } from 'react-hook-form'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 import Toast from 'react-native-toast-message'
 import z from 'zod'
 
+import { Button } from '../../../shared/components/button'
 import { Input } from '../../../shared/components/input'
+import { cn } from '../../../shared/utils/cn'
 import { useCreateCustomer } from '../api/mutations'
 
 const customerSchema = z.object({
@@ -19,8 +21,9 @@ export function FormCreateCustomer() {
   const createCustomer = useCreateCustomer()
   const {
     control,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     handleSubmit,
+    reset,
   } = useForm<CreateCustomerType>({
     resolver: zodResolver(customerSchema),
   })
@@ -37,6 +40,7 @@ export function FormCreateCustomer() {
             text1: 'Success',
             text2: 'Customer created with success!',
           })
+          reset()
         },
         onError: error => {
           Toast.show({
@@ -66,12 +70,20 @@ export function FormCreateCustomer() {
       {errors.name && (
         <Text className="text-red-400">{errors.name.message}</Text>
       )}
-      <TouchableOpacity
+      <Button
+        disabled={isSubmitting || createCustomer.isPending}
         onPress={handleSubmit(handleCreateCustomer)}
-        className="p-4 w-full items-center justify-center bg-violet-500 rounded-xl"
+        className={cn(
+          'p-4 w-full items-center justify-center bg-violet-500 rounded-xl',
+          (isSubmitting || createCustomer.isPending) && 'opacity-50'
+        )}
       >
-        <Text className="text-lg text-violet-100 font-bold">Salvar</Text>
-      </TouchableOpacity>
+        {isSubmitting || createCustomer.isPending ? (
+          <ActivityIndicator size="small" color="#fff" />
+        ) : (
+          <Text className="text-lg text-violet-100 font-bold">Salvar</Text>
+        )}
+      </Button>
     </View>
   )
 }

@@ -10,7 +10,10 @@ export function useCreateDebt() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: createDebit,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['debts'] }),
+    onSuccess: (_, d) => {
+      queryClient.invalidateQueries({ queryKey: ['debts'] })
+      queryClient.invalidateQueries({ queryKey: ['customer', d.customerId] })
+    },
   })
 }
 

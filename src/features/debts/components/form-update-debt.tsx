@@ -28,12 +28,19 @@ export function FormUpdateDebt({ data }: FormUpdateDebtProps) {
   )
 
   function handleUpdateDebt() {
-    updateDebt.mutate({
-      amount: currency.value,
-      createdAt: updateDebit.createdAt,
-      description: updateDebit.description,
-      id: data.id,
-    })
+    updateDebt.mutate(
+      {
+        amount: currency.value,
+        createdAt: updateDebit.createdAt,
+        description: updateDebit.description,
+        id: data.id,
+      },
+      {
+        onSuccess: () => {
+          currency.onChangeText('')
+        },
+      }
+    )
   }
 
   function onChangeData(_, selectedDate?: Date) {

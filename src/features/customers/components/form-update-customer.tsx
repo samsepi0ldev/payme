@@ -1,11 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'expo-router'
 import { Controller, useForm } from 'react-hook-form'
-import { KeyboardAvoidingView, Text, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 import Toast from 'react-native-toast-message'
 import z from 'zod'
+
 import { Button } from '../../../shared/components/button'
 import { Input } from '../../../shared/components/input'
+import { cn } from '../../../shared/utils/cn'
 import { useUpdateCustomer } from '../api/mutations'
 
 const customerSchema = z.object({
@@ -22,12 +24,12 @@ interface FormUpdateCustomerProps {
 }
 
 export function FormUpdateCustomer({ customer }: FormUpdateCustomerProps) {
-  const router = useRouter()
   const updateCustomer = useUpdateCustomer()
   const {
     control,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     handleSubmit,
+    reset,
   } = useForm<CreateCustomerType>({
     resolver: zodResolver(customerSchema),
     defaultValues: {
@@ -48,6 +50,7 @@ export function FormUpdateCustomer({ customer }: FormUpdateCustomerProps) {
             text1: 'Cliente atualizado',
             text2: `Debug: ${JSON.stringify(data)}`,
           })
+          reset()
         },
         onError: (error, _) => {
           Toast.show({
@@ -55,6 +58,7 @@ export function FormUpdateCustomer({ customer }: FormUpdateCustomerProps) {
             text1: 'Error',
             text2: error.message,
           })
+          reset()
         },
       }
     )
@@ -74,7 +78,20 @@ export function FormUpdateCustomer({ customer }: FormUpdateCustomerProps) {
       {errors.name && (
         <Text className="text-red-400">{errors.name.message}</Text>
       )}
-      <Button onPress={handleSubmit(handleCreateCustomer)}>Atualizar</Button>
+      <Button
+        disabled={isSubmitting || updateCustomer.isPending}
+        onPress={handleSubmit(handleCreateCustomer)}
+        className={cn(
+          'p-4 w-full items-center justify-center bg-violet-500 rounded-xl',
+          (isSubmitting || updateCustomer.isPending) && 'opacity-50'
+        )}
+      >
+        {isSubmitting || updateCustomer.isPending ? (
+          <ActivityIndicator size="small" color="#fff" />
+        ) : (
+          <Text className="text-lg text-violet-100 font-bold">Salvar</Text>
+        )}
+      </Button>
     </View>
   )
 }

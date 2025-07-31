@@ -8,9 +8,11 @@ import { cn } from '../utils/cn'
 export function Button({ className, children, ...props }: Button.Props) {
   return (
     <TouchableOpacity
+      activeOpacity={0.7}
       className={cn(
         'p-4 w-full items-center justify-center bg-violet-500 rounded-xl',
-        className
+        className,
+        props.disabled && 'opacity-50'
       )}
       {...props}
     >

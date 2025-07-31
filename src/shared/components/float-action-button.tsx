@@ -101,7 +101,7 @@ export function FloatActionButton() {
         onPress={() => router.push('/new-sale')}
         style={secondAnimatedStyle}
         activeOpacity={0.9}
-        className="absolute right-0 bg-violet-500 size-14 rounded-full flex-row items-center overflow-hidden"
+        className="absolute right-0 bg-violet-500 size-14 rounded-full flex-row items-center overflow-hidden z-40"
       >
         <View className="size-14 items-center justify-center">
           <MaterialIcons name="monetization-on" size={16} color="white" />

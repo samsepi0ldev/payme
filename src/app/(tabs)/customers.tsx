@@ -1,6 +1,7 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons'
 import { useQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
+
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
 import colors from 'tailwindcss/colors'
 
@@ -8,6 +9,7 @@ import { useDatabase } from '../../infra/database/db'
 import { Card } from '../../shared/components/card'
 import { EmptyData } from '../../shared/components/empty-data'
 import { ListData } from '../../shared/components/list-data'
+import { Skeleton } from '../../shared/components/skeleton'
 import { Wrapper } from '../../shared/components/wrapper'
 import { useRefreshOnFocus } from '../../shared/hooks/use-refresh-on-focus'
 
@@ -46,7 +48,7 @@ export default function Customers() {
     return customers
   }
 
-  const { isPending, error, data, refetch, isFetching } = useQuery({
+  const { isPending, error, data, refetch, isFetching, isLoading } = useQuery({
     queryKey: ['customers'],
     queryFn: getAllCustomers,
   })
@@ -55,7 +57,7 @@ export default function Customers() {
 
   return (
     <Wrapper>
-      <View className="h-14 flex-row items-center justify-between px-4">
+      <View className="h-16 flex-row items-center justify-between px-4">
         <View className="flex-row items-center gap-2">
           <Text className="text-2xl text-zinc-100">Clientes</Text>
           {(isPending || isFetching) && (
@@ -74,6 +76,13 @@ export default function Customers() {
           </TouchableOpacity>
         </View>
       </View>
+      {isLoading && (
+        <View className="gap-4 px-4">
+          {Array.from({ length: 20 }, (_, i) => (
+            <Skeleton radius={20} key={i.toString()} height={96} />
+          ))}
+        </View>
+      )}
       <ListData
         data={data}
         renderItem={({ item }) => (

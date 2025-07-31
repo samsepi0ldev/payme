@@ -1,12 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
-import { Alert, Text, View } from 'react-native'
+import { ActivityIndicator, Alert, Text, View } from 'react-native'
+import Toast from 'react-native-toast-message'
 import { z } from 'zod'
-
 import { Button } from '../../../shared/components/button'
 import { Input } from '../../../shared/components/input'
 import { useCurrencyInput } from '../../../shared/hooks/use-currency-input'
 import { formatCurrency } from '../../../shared/utils'
+import { cn } from '../../../shared/utils/cn'
 import { useCreatePayment } from '../api/mutations'
 
 interface FormCreatePaymentProps {
@@ -36,6 +37,7 @@ export function FormCreatePayment({ amount, id }: FormCreatePaymentProps) {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
+    reset,
   } = useForm<PaymentFormData>({
     resolver: zodResolver(paymentSchema),
     defaultValues: {
@@ -47,8 +49,30 @@ export function FormCreatePayment({ amount, id }: FormCreatePaymentProps) {
     if (amount < currency.value) {
       return Alert.alert('Valor excedente a divida')
     }
+    createPayment.mutate(
+      {
+        amount: currency.value,
+        debtId: id,
+      },
+      {
+        onSuccess: () => {
+          Toast.show({
+            type: 'success',
+            text1: 'Pagamento cadastrado com sucesso!',
+          })
+          reset()
+          currency.onChangeText('')
+        },
+      }
+    )
+  }
+
+  function fullPayment() {
+    if (amount <= 0) {
+      return Alert.alert('Valor excedente a divida')
+    }
     createPayment.mutate({
-      amount: currency.value,
+      amount: amount,
       debtId: id,
     })
   }
@@ -83,8 +107,31 @@ export function FormCreatePayment({ amount, id }: FormCreatePaymentProps) {
           )}
         />
 
-        <Button onPress={handleSubmit(onSubmit)} disabled={isSubmitting}>
-          {isSubmitting ? 'Salvando...' : 'Salvar'}
+        <Button
+          className="items-center justify-center"
+          onPress={handleSubmit(onSubmit)}
+          disabled={isSubmitting || createPayment.isPending}
+        >
+          {isSubmitting || createPayment.isPending ? (
+            <ActivityIndicator size="small" color="white" />
+          ) : (
+            'Pagar parcial'
+          )}
+        </Button>
+        <Text className="text-center font-black text-white">OU</Text>
+        <Button
+          onPress={fullPayment}
+          disabled={isSubmitting || createPayment.isPending}
+          className={cn(
+            'bg-zinc-700',
+            isSubmitting || (createPayment.isPending && 'opacity-50')
+          )}
+        >
+          {isSubmitting || createPayment.isPending ? (
+            <ActivityIndicator size="small" color="white" />
+          ) : (
+            'Pagar tudo'
+          )}
         </Button>
       </View>
     </>
