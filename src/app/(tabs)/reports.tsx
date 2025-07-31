@@ -41,18 +41,18 @@ export default function Reports() {
     .innerRadius(40)
     .outerRadius(radius)
 
-  const arcs = pieGenerator(data.reports)
+  const arcs = pieGenerator(data?.reports)
 
   const x = d3
     .scaleBand()
-    .domain(data.dividerStrip.map(d => d.toString()))
+    .domain(data?.dividerStrip.map(d => d.toString()))
     .range([30, width - 30])
     .padding(0.2)
 
   const y = d3
     .scaleLinear()
     // biome-ignore lint/style/noNonNullAssertion: <Needed for d3 lib>
-    .domain([0, d3.max(data.dividerStrip, d => d)!])
+    .domain([0, d3.max(data?.dividerStrip, d => d)!])
     .nice()
     .range([height - 30, 30])
 
@@ -143,7 +143,7 @@ export default function Reports() {
                 stroke="white"
                 strokeWidth="1"
               />
-              {data.dividerStrip.map((d, i) => (
+              {data?.dividerStrip.map((d, i) => (
                 <Rect
                   key={i}
                   x={x(d.toString())}
@@ -162,7 +162,7 @@ export default function Reports() {
               <View>
                 <Text className="text-white">Menor Divida</Text>
                 <Text className="text-xl font-medium text-white">
-                  {formatCurrency(data.dividerStrip[0])}
+                  {formatCurrency(data?.dividerStrip[0])}
                 </Text>
               </View>
             </View>
@@ -171,7 +171,7 @@ export default function Reports() {
               <View>
                 <Text className="text-white">Maior Divida</Text>
                 <Text className="text-xl font-medium text-white">
-                  {formatCurrency(data.dividerStrip[1])}
+                  {formatCurrency(data?.dividerStrip[1])}
                 </Text>
               </View>
             </View>

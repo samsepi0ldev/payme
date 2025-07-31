@@ -9,7 +9,6 @@ const expo = openDatabaseSync('db.db')
 const db = drizzle(expo, { schema })
 
 export async function getDebts() {
-  await new Promise(resolve => setTimeout(resolve, 4000))
   const response = await db.query.debts.findMany({
     with: {
       customer: true,

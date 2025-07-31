@@ -1,5 +1,6 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons'
 import { useRouter } from 'expo-router'
+import { useCallback, useState } from 'react'
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
 import Animated, {
   useAnimatedScrollHandler,
@@ -8,7 +9,6 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import colors from 'tailwindcss/colors'
-
 import { useDebts, useGetDebtsPending } from '../../features/debts/api/queries'
 import { Card } from '../../shared/components/card'
 import {
@@ -30,8 +30,18 @@ export default function Home() {
   const route = useRouter()
   const { data: getDebtsPendingStats } = useGetDebtsPending()
   const { isPending, error, data, refetch, isFetching, isLoading } = useDebts()
+  const [refreshing, setRefreshing] = useState(false)
 
   useRefreshOnFocus(refetch)
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true)
+    try {
+      await refetch()
+    } finally {
+      setRefreshing(false)
+    }
+  }, [refetch])
 
   const translateY = useSharedValue(0)
   const lastScrollY = useSharedValue(0)
@@ -119,6 +129,8 @@ export default function Home() {
           )}
           keyExtractor={item => item.id}
           onScroll={scrollHandler}
+          onRefresh={onRefresh}
+          refreshing={refreshing}
           ListEmptyComponent={
             <EmptyData
               description="Adicione um novo devedor para ve-lo nesta lista"

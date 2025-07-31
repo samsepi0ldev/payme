@@ -125,7 +125,6 @@ export async function getCustomerById({ id }: { id: number }) {
 export async function createCustomer({
   name,
 }: Omit<CustomerType, 'id' | 'createdAt'>) {
-  await new Promise(resolve => setTimeout(resolve, 5000))
   const response = await db
     .insert(schema.customers)
     .values({
