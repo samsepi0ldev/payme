@@ -1,13 +1,20 @@
-import * as d3 from 'd3'
-import { useState } from 'react'
+import { max } from 'd3-array'
+import { scaleBand, scaleLinear } from 'd3-scale'
+
+import { arc, pie } from 'd3-shape'
+import { useMemo, useState } from 'react'
 import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
 import { G, Line, Path, Rect, Svg } from 'react-native-svg'
-import colors from 'tailwindcss/colors'
+
 import { useGetDebtsPending } from '../../features/debts/api/queries'
 import { useGetReports } from '../../features/payments/api/queries'
 import { Wrapper } from '../../shared/components/wrapper'
 import { useRefreshOnFocus } from '../../shared/hooks/use-refresh-on-focus'
 import { formatCurrency } from '../../shared/utils'
+
+const VIOLET_500 = '#8b5cf6'
+const EMERALD_500 = '#10b981'
+const YELLOW_500 = '#eab308'
 
 type DataItem = {
   label: string
@@ -21,40 +28,46 @@ export default function Reports() {
   const { data: pendingStatus } = useGetDebtsPending()
   const { data, isLoading, refetch } = useGetReports()
   const [width, setWidth] = useState(0)
-  const height = width * GRAPH_ASPECT_RATIO
 
   useRefreshOnFocus(refetch)
+
+  // Memoização dos cálculos para melhor performance
+  const chartData = useMemo(() => {
+    if (!data || !width) return null
+
+    const height = width * GRAPH_ASPECT_RATIO
+    const radius = height / 2
+
+    const pieGenerator = pie<DataItem>().value(d => d.value)
+    const arcGenerator = arc<any>().innerRadius(40).outerRadius(radius)
+
+    const arcs = pieGenerator(data.reports)
+
+    const x = scaleBand()
+      .domain(data.dividerStrip.map(d => d.toString()))
+      .range([30, width - 30])
+      .padding(0.2)
+
+    const maxValue = max(data.dividerStrip, d => d) || 0
+    const y = scaleLinear()
+      .domain([0, maxValue])
+      .nice()
+      .range([height - 30, 30])
+
+    return { height, radius, arcs, arcGenerator, x, y }
+  }, [data, width])
 
   if (isLoading) {
     return (
       <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color={colors.violet[500]} size="large" />
+        <ActivityIndicator color={VIOLET_500} size="large" />
       </View>
     )
   }
 
-  const radius = height / 2
+  if (!data || !chartData) return null
 
-  const pieGenerator = d3.pie<DataItem>().value(d => d.value)
-  const arcGenerator = d3
-    .arc<d3.PieArcDatum<DataItem>>()
-    .innerRadius(40)
-    .outerRadius(radius)
-
-  const arcs = pieGenerator(data?.reports)
-
-  const x = d3
-    .scaleBand()
-    .domain(data?.dividerStrip.map(d => d.toString()))
-    .range([30, width - 30])
-    .padding(0.2)
-
-  const y = d3
-    .scaleLinear()
-    // biome-ignore lint/style/noNonNullAssertion: <Needed for d3 lib>
-    .domain([0, d3.max(data?.dividerStrip, d => d)!])
-    .nice()
-    .range([height - 30, 30])
+  const { height, radius, arcs, arcGenerator, x, y } = chartData
 
   return (
     <Wrapper>
@@ -77,11 +90,11 @@ export default function Reports() {
           >
             <Svg className="mx-auto" width={height} height={height}>
               <G transform={`translate(${radius}, ${radius})`}>
-                {arcs.map((arc, i) => (
+                {arcs.map((arcData, index) => (
                   <Path
-                    key={i}
-                    d={arcGenerator(arc) ?? ''}
-                    fill={arc.data.color}
+                    key={`arc-${arcData.data.label}-${index}`}
+                    d={arcGenerator(arcData) ?? ''}
+                    fill={arcData.data.color}
                   />
                 ))}
               </G>
@@ -143,14 +156,14 @@ export default function Reports() {
                 stroke="white"
                 strokeWidth="1"
               />
-              {data?.dividerStrip.map((d, i) => (
+              {data.dividerStrip.map((value, index) => (
                 <Rect
-                  key={i}
-                  x={x(d.toString())}
-                  y={y(d)}
+                  key={`bar-${value}-${index}`}
+                  x={x(value.toString())}
+                  y={y(value)}
                   width={x.bandwidth()}
-                  height={height - 30 - y(d)}
-                  fill="#4caf50"
+                  height={height - 30 - y(value)}
+                  fill={EMERALD_500}
                 />
               ))}
             </Svg>
@@ -158,20 +171,26 @@ export default function Reports() {
 
           <View className="flex-row items-center gap-4">
             <View className="flex-row gap-2">
-              <View className="size-3 rounded-full bg-emerald-500 mt-1.5" />
+              <View
+                className="size-3 rounded-full mt-1.5"
+                style={{ backgroundColor: EMERALD_500 }}
+              />
               <View>
                 <Text className="text-white">Menor Divida</Text>
                 <Text className="text-xl font-medium text-white">
-                  {formatCurrency(data?.dividerStrip[0])}
+                  {formatCurrency(data.dividerStrip[0])}
                 </Text>
               </View>
             </View>
             <View className="flex-row gap-2">
-              <View className="size-3 rounded-full bg-yellow-500 mt-1.5" />
+              <View
+                className="size-3 rounded-full mt-1.5"
+                style={{ backgroundColor: YELLOW_500 }}
+              />
               <View>
                 <Text className="text-white">Maior Divida</Text>
                 <Text className="text-xl font-medium text-white">
-                  {formatCurrency(data?.dividerStrip[1])}
+                  {formatCurrency(data.dividerStrip[1])}
                 </Text>
               </View>
             </View>

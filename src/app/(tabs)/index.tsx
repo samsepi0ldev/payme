@@ -95,7 +95,10 @@ export default function Home() {
                 <MaterialIcons name="account-circle" size={16} color="#fff" />
                 <Text className="text-white">Conta</Text>
               </TouchableOpacity>
-              <TouchableOpacity className="w-full items-center flex-row gap-2 p-4">
+              <TouchableOpacity
+                onPress={() => route.push('/settings')}
+                className="w-full items-center flex-row gap-2 p-4"
+              >
                 <MaterialIcons name="settings" size={16} color="#fff" />
                 <Text className="text-white">Configuração</Text>
               </TouchableOpacity>
@@ -141,7 +144,7 @@ export default function Home() {
       )}
       <Animated.View
         style={animatedViewScroller}
-        className="h-20 bg-zinc-900 absolute left-0 right-0 bottom-0 items-center justify-center overflow-visible"
+        className="pointer-events-none h-20 bg-zinc-900 absolute left-0 right-0 bottom-0 items-center justify-center overflow-visible"
       >
         <View className="flex-row gap-2 items-end">
           <Text className="text-lg font-bold text-white">Total:</Text>

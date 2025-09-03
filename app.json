@@ -22,7 +22,12 @@
         "backgroundColor": "#8B5CF6"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.icodelink.payme"
+      "package": "com.icodelink.payme",
+      "enableAabSplit": true,
+      "enableProguardInReleaseBuilds": true,
+      "enableShrinkResourcesInReleaseBuilds": true,
+      "enableDexingArtifactTransform": false,
+      "buildType": "aab"
     },
     "web": {
       "favicon": "./assets/favicon.png"
