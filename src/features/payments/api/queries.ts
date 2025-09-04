@@ -2,9 +2,9 @@ import { useQuery } from '@tanstack/react-query'
 
 import { getReports } from '../../../services/reports-services'
 
-export function useGetReports() {
+export function useGetReports(date: Date) {
   return useQuery({
-    queryKey: ['reports'],
-    queryFn: getReports,
+    queryKey: ['reports', date],
+    queryFn: () => getReports(date),
   })
 }

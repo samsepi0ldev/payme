@@ -1,15 +1,24 @@
+import { MaterialIcons } from '@expo/vector-icons'
 import * as DocumentPicker from 'expo-document-picker'
 import * as FileSystem from 'expo-file-system'
+import { useRouter } from 'expo-router'
 import { shareAsync } from 'expo-sharing'
 import * as SQLite from 'expo-sqlite'
-
-import { Alert, Text, TouchableNativeFeedback, View } from 'react-native'
+import {
+  Alert,
+  Text,
+  TouchableNativeFeedback,
+  TouchableOpacity,
+  View,
+} from 'react-native'
+import colors from 'tailwindcss/colors'
 import { Wrapper } from '../shared/components/wrapper'
 
 const DATABASE_NAME = 'db.db'
 const db = SQLite.openDatabaseAsync(DATABASE_NAME)
 
 export default function Settings() {
+  const router = useRouter()
   const dbPath = `${FileSystem.documentDirectory}SQLite/${DATABASE_NAME}`
 
   async function saveFile(uri: string, mimetype: string, filename: string) {
@@ -93,6 +102,12 @@ export default function Settings() {
   return (
     <Wrapper>
       <View className="h-14 flex-row items-center px-4">
+        <TouchableOpacity
+          onPress={router.back}
+          className="size-12 items-center justify-center"
+        >
+          <MaterialIcons name="arrow-back" size={24} color={colors.zinc[100]} />
+        </TouchableOpacity>
         <Text className="text-2xl text-zinc-100 ml-4">Configurações</Text>
       </View>
       <View className="flex-1 pt-10">

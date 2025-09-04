@@ -1,4 +1,5 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
+import { DateTimePickerAndroid } from '@react-native-community/datetimepicker'
 import { max } from 'd3-array'
 import { scaleBand, scaleLinear } from 'd3-scale'
 import { arc, pie } from 'd3-shape'
@@ -31,20 +32,22 @@ type DataItem = {
 const GRAPH_ASPECT_RATIO = 9 / 16
 
 export default function Reports() {
-  const { data: pendingStatus } = useGetDebtsPending()
-  const { data, isLoading, refetch } = useGetReports()
+  const [date, setDate] = useState(new Date())
   const [width, setWidth] = useState(0)
+  const { data: pendingStatus } = useGetDebtsPending()
+  const { data, isLoading, refetch } = useGetReports(date)
 
   useRefreshOnFocus(refetch)
-
   const chartData = useMemo(() => {
     const height = width * GRAPH_ASPECT_RATIO
     const radius = height / 2
 
+    if (!data?.reports) return null
+
     const pieGenerator = pie<DataItem>().value(d => d.value)
     const arcGenerator = arc<any>().innerRadius(40).outerRadius(radius)
 
-    const arcs = pieGenerator(data.reports)
+    const arcs = pieGenerator(data?.reports)
 
     const x = scaleBand()
       .domain(data.dividerStrip.map(d => d.toString()))
@@ -60,6 +63,24 @@ export default function Reports() {
     return { height, radius, arcs, arcGenerator, x, y }
   }, [data, width])
 
+  if (!data?.reports || !chartData)
+    return (
+      <View className="flex-1 items-center justify-center">
+        <TouchableOpacity
+          onPress={() => {
+            DateTimePickerAndroid.open({ value: date, onChange: onChangeData })
+          }}
+          className="w-fit rounded-xl flex-row gap-4 mx-4"
+        >
+          <Text className="text-white text-lg">
+            {format(date, "dd 'de' MMMM 'de' yyyy")}
+          </Text>
+          <MaterialCommunityIcons name="chevron-down" color="white" size={24} />
+        </TouchableOpacity>
+        <Text className="text-white">Nenhum dado para esta data</Text>
+      </View>
+    )
+
   if (isLoading) {
     return (
       <View className="flex-1 items-center justify-center">
@@ -68,23 +89,31 @@ export default function Reports() {
     )
   }
 
-  if (!data.reports || !chartData)
-    return <Text className="text-white">No data {JSON.stringify(data)}</Text>
-
   const { height, radius, arcs, arcGenerator, x, y } = chartData
 
+  function onChangeData(_, selectedDate?: Date) {
+    if (selectedDate) {
+      setDate(selectedDate)
+    }
+  }
   return (
     <Wrapper>
       <View className="h-14 flex-row items-center justify-between px-4">
         <Text className="text-2xl text-white">Relatório</Text>
       </View>
       <ScrollView className="p-4 pb-10" contentContainerClassName="gap-4 pb-14">
-        <TouchableOpacity className="w-fit rounded-xl flex-row gap-4 mx-4">
+        <TouchableOpacity
+          onPress={() => {
+            DateTimePickerAndroid.open({ value: date, onChange: onChangeData })
+          }}
+          className="w-fit rounded-xl flex-row gap-4 mx-4"
+        >
           <Text className="text-white text-lg">
-            {format(new Date(), "dd 'de' MMMM 'de' yyyy")}
+            {format(date, "dd 'de' MMMM 'de' yyyy")}
           </Text>
           <MaterialCommunityIcons name="chevron-down" color="white" size={24} />
         </TouchableOpacity>
+
         <View className="bg-zinc-800/30 p-4 rounded-2xl shadow-black">
           <Text className="font-bold text-xl text-violet-600">
             Resumo Geral

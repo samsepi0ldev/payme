@@ -30,7 +30,6 @@ const schemaDebt = z.object({
 type DebtData = z.infer<typeof schemaDebt>
 
 export function FormCreateDebt() {
-  const [description, setDescription] = useState('')
   const currency = useCurrencyInput()
   const [createdAt, setCreatedAt] = useState(new Date())
   const [customer, setCustomer] = useState({
