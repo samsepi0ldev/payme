@@ -80,30 +80,12 @@ export default function Home() {
             <MaterialIcons name="search" size={24} color={colors.zinc[100]} />
           </TouchableOpacity>
 
-          <DropdownMenuRoot>
-            <DropdownTrigger asChild>
-              <TouchableOpacity className="size-12 items-center justify-center">
-                <MaterialIcons
-                  name="more-vert"
-                  color={colors.zinc[100]}
-                  size={24}
-                />
-              </TouchableOpacity>
-            </DropdownTrigger>
-            <DropdownContent>
-              <TouchableOpacity className="w-full items-center gap-2 p-4 flex-row">
-                <MaterialIcons name="account-circle" size={16} color="#fff" />
-                <Text className="text-white">Conta</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => route.push('/settings')}
-                className="w-full items-center flex-row gap-2 p-4"
-              >
-                <MaterialIcons name="settings" size={16} color="#fff" />
-                <Text className="text-white">Configuração</Text>
-              </TouchableOpacity>
-            </DropdownContent>
-          </DropdownMenuRoot>
+          <TouchableOpacity
+            onPress={() => route.push('/settings')}
+            className="size-12 items-center justify-center"
+          >
+            <MaterialIcons name="settings" size={24} color={colors.zinc[100]} />
+          </TouchableOpacity>
         </View>
       </View>
 

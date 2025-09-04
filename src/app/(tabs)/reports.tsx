@@ -1,11 +1,17 @@
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
 import { max } from 'd3-array'
 import { scaleBand, scaleLinear } from 'd3-scale'
-
 import { arc, pie } from 'd3-shape'
+import { format } from 'date-fns'
 import { useMemo, useState } from 'react'
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
+import {
+  ActivityIndicator,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { G, Line, Path, Rect, Svg } from 'react-native-svg'
-
 import { useGetDebtsPending } from '../../features/debts/api/queries'
 import { useGetReports } from '../../features/payments/api/queries'
 import { Wrapper } from '../../shared/components/wrapper'
@@ -31,10 +37,7 @@ export default function Reports() {
 
   useRefreshOnFocus(refetch)
 
-  // Memoização dos cálculos para melhor performance
   const chartData = useMemo(() => {
-    if (!data || !width) return null
-
     const height = width * GRAPH_ASPECT_RATIO
     const radius = height / 2
 
@@ -65,7 +68,8 @@ export default function Reports() {
     )
   }
 
-  if (!data || !chartData) return null
+  if (!data.reports || !chartData)
+    return <Text className="text-white">No data {JSON.stringify(data)}</Text>
 
   const { height, radius, arcs, arcGenerator, x, y } = chartData
 
@@ -75,6 +79,12 @@ export default function Reports() {
         <Text className="text-2xl text-white">Relatório</Text>
       </View>
       <ScrollView className="p-4 pb-10" contentContainerClassName="gap-4 pb-14">
+        <TouchableOpacity className="w-fit rounded-xl flex-row gap-4 mx-4">
+          <Text className="text-white text-lg">
+            {format(new Date(), "dd 'de' MMMM 'de' yyyy")}
+          </Text>
+          <MaterialCommunityIcons name="chevron-down" color="white" size={24} />
+        </TouchableOpacity>
         <View className="bg-zinc-800/30 p-4 rounded-2xl shadow-black">
           <Text className="font-bold text-xl text-violet-600">
             Resumo Geral

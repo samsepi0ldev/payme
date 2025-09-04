@@ -55,12 +55,11 @@ export function FormCreateDebt() {
   })
 
   function createSale(data: DebtData) {
-    console.log(data)
     createDebt.mutate(
       {
         description: data.description,
         amount: currency.value,
-        createdAt: data.createdAt,
+        createdAt: createdAt,
         customerId: data.customerId,
       },
       {
@@ -72,6 +71,11 @@ export function FormCreateDebt() {
           reset()
           currency.onChangeText('')
         },
+        onError: err =>
+          Toast.show({
+            type: 'error',
+            text1: err.message,
+          }),
       }
     )
   }
@@ -129,27 +133,19 @@ export function FormCreateDebt() {
           className="border border-zinc-600 rounded-xl p-4 items-center justify-center"
         >
           <Text className="text-violet-500 text-lg">
-            {format(watch().createdAt, "dd 'de' MMMM 'de' yyyy")}
+            {format(createdAt, "dd 'de' MMMM 'de' yyyy")}
           </Text>
         </Pressable>
         {dateIsVisible && (
           <View className="absolute inset-0 z-10 items-center justify-center">
-            <Controller
-              control={control}
-              name="createdAt"
-              render={({ field: { onChange } }) => (
-                <DateTimePicker
-                  value={createdAt}
-                  mode="date"
-                  onChange={onChangeData}
-                />
-              )}
+            <DateTimePicker
+              value={createdAt}
+              mode="date"
+              onChange={onChangeData}
             />
           </View>
         )}
-        {errors.createdAt && (
-          <Text className="text-red-400">{errors.createdAt.message}</Text>
-        )}
+
         <TouchableOpacity
           onPress={handleSubmit(createSale)}
           className="p-4 w-full items-center justify-center bg-violet-500 rounded-xl"

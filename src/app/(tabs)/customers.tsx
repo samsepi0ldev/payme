@@ -71,8 +71,11 @@ export default function Customers() {
           >
             <MaterialIcons name="search" size={24} color={colors.white} />
           </TouchableOpacity>
-          <TouchableOpacity className="size-12 items-center justify-center">
-            <MaterialIcons name="more-vert" size={24} color={colors.white} />
+          <TouchableOpacity
+            onPress={() => route.push('/settings')}
+            className="size-12 items-center justify-center"
+          >
+            <MaterialIcons name="settings" size={24} color={colors.zinc[100]} />
           </TouchableOpacity>
         </View>
       </View>

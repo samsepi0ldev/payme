@@ -1,17 +1,9 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
 import * as DocumentPicker from 'expo-document-picker'
 import * as FileSystem from 'expo-file-system'
 import { shareAsync } from 'expo-sharing'
 import * as SQLite from 'expo-sqlite'
 
-import {
-  Alert,
-  Text,
-  TouchableNativeFeedback,
-  TouchableOpacity,
-  View,
-} from 'react-native'
-import colors from 'tailwindcss/colors'
+import { Alert, Text, TouchableNativeFeedback, View } from 'react-native'
 import { Wrapper } from '../shared/components/wrapper'
 
 const DATABASE_NAME = 'db.db'
