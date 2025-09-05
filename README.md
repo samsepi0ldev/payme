@@ -36,7 +36,7 @@ PayMe is a comprehensive debt management application designed to help users trac
 - ✅ Complete CRUD operations for customers
 - ✅ Customer debt overview and history
 - ✅ Individual customer detail pages
-- 🔄 Customer search functionality (coming soon)
+- ✅ Customer search functionality (coming soon)
 
 ### 💳 Debt Management
 
@@ -58,7 +58,7 @@ PayMe is a comprehensive debt management application designed to help users trac
 - ✅ Debt statistics and summaries
 - ✅ Customer financial overview
 - ✅ Payment history analysis
-- 🔄 Advanced filtering options (in development)
+- ✅ Advanced filtering options (in development)
 
 ### 🎨 User Experience
 

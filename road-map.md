@@ -14,7 +14,7 @@
 - [x] Filtro por data, status (pendente/liquidado), tipo (cliente/venda)
 - [x] Animações com `react-native-reanimated`
 - [x] BottomSheet customizado
-- [ ] Implementar toast de criado, deletado e editado os dados
+- [x] Implementar toast de criado, deletado e editado os dados
 
 ---
 
@@ -50,7 +50,7 @@
 - [x] Filtro por status (pendente, pago)
 - [x] Filtro por entidade (cliente, débito, todos)
 - [x] Implementações das pesquisas
-- [ ] Validações em todos formulários
+- [x] Validações em todos formulários
 
 ---
 
@@ -60,7 +60,7 @@
 - [x] React Query
 - [x] Drizzle ORM + SQLite
 - [x] Tipagem com TypeScript
-- [ ] Deploy com EAS
+- [x] Deploy com EAS
 
 ---
 
@@ -68,7 +68,7 @@
 
 - [x] Testar fluxo de criação/edição de cliente
 - [x] Testar cálculo de débito total
-- [ ] Testar filtros aplicados corretamente
+- [x] Testar filtros aplicados corretamente
 
 ---
 
@@ -86,7 +86,7 @@
 - [x] Montar view `CustomerDetails` com gráfico de débito
 - [x] Organizar `services/` e `features/` para manter isolamento do `debits` pendent o view model
 - [x] Organizar `services/` e `features/` para manter isolamento do `customer`
-- [ ] Verificar porque componente Empty nao esta sendo exibido quando nao ah dados
+- [x] Verificar porque componente Empty nao esta sendo exibido quando nao ah dados
 - [x] Implementar os Gráficos
 - [x] Separar os componentes de criação e de edição em formulários
 - [x] Concertar o porque do keyboard nao levantar a view junto quando exibido
