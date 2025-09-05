@@ -94,8 +94,8 @@ export default function Sale() {
             </View>
           </View>
           <View className="gap-10 my-4 mt-10">
-            <View className="items-center justify-center gap-2">
-              <Text className="text-2xl text-white font-bold">
+            <View className="items-center justify-center gap-2 px-4">
+              <Text className="text-2xl text-white font-bold text-center">
                 {data.description}
               </Text>
               <Text className="text-white">

@@ -27,14 +27,13 @@ const FILTER_TO_SEARCH = {
   type: [
     { key: 'customer', text: 'Cliente' },
     { key: 'sale', text: 'Venda' },
-    { key: 'date', text: 'Data' },
   ],
 } as const
 
 const searchSchema = z.object({
   name: z.string(),
   status: z.enum(['pending', 'paid']).default('pending'),
-  type: z.enum(['customer', 'sale', 'date']).default('sale'),
+  type: z.enum(['customer', 'sale']).default('sale'),
 })
 
 type SearchType = z.infer<typeof searchSchema>

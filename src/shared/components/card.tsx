@@ -10,15 +10,27 @@ export function Card({ data }: Card.Props) {
         </Text>
       </View>
       <View>
-        <Text className="font-bold text-lg text-white">{data.name}</Text>
+        <Text className="font-bold text-lg text-white truncate">
+          {data.name}
+        </Text>
         {data.description && (
-          <Text className="text-lg text-white">{data.description}</Text>
+          <Text
+            numberOfLines={1}
+            ellipsizeMode="tail"
+            className="text-lg text-white truncate w-56"
+          >
+            {data.description}
+          </Text>
         )}
         <Text className="text-lg text-white">
           {format(data.createdAt, "dd 'de' MMMM 'de' yyyy")}
         </Text>
       </View>
-      <Text className="font-bold text-violet-500 text-xl ml-auto">
+      <Text
+        className="w-20 font-bold text-emerald-500 text-md ml-auto"
+        numberOfLines={1}
+        ellipsizeMode="tail"
+      >
         {Intl.NumberFormat('pt-BR', {
           style: 'currency',
           currency: 'BRL',

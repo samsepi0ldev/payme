@@ -8,7 +8,6 @@ const db = drizzle(expo, { schema })
 
 const search = {
   customer: getCustomersByName,
-  date: getDate,
   sale: getDebtsStatus,
 }
 
@@ -19,8 +18,6 @@ export async function searchDataService(params: string) {
 
   return mapperData
 }
-
-async function getDate(date: string) {}
 
 export async function getDebtsStatus(status: string) {
   const response = await db.query.debts.findMany({
